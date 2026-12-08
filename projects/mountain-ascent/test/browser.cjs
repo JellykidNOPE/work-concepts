@@ -189,6 +189,29 @@ async function check() {
     await wait(80);
     await touch('touchEnd');
     assert.ok(Number(await readPayment()) > 800 && Number(await readPayment()) < 1000, JSON.stringify({ payment: await readPayment(), rect, errors }));
+    // Milestone labels must stay inside the artwork and clear the marker dots.
+    for (const width of [390, 320, 768, 1920]) {
+      await viewport(width, 900, width < 400);
+      await wait(60);
+      const layout = await run(`(() => {
+        const plot = document.querySelector('#demo .landscape').getBoundingClientRect();
+        const milestones = [...document.querySelectorAll('#demo .peak')].map(peak => {
+          const label = peak.getBoundingClientRect();
+          const styles = getComputedStyle(peak);
+          const markerY = plot.top + plot.height * parseFloat(styles.getPropertyValue('--point-y')) / 100;
+          return {
+            within: label.left >= plot.left - 1 && label.right <= plot.right + 1 && label.top >= plot.top - 1,
+            gap: Math.round(markerY - label.bottom),
+            top: label.top, bottom: label.bottom, left: label.left, right: label.right
+          };
+        });
+        const overlap = milestones.some((label, index) => milestones.slice(index + 1).some(other =>
+          label.left < other.right && label.right > other.left && label.top < other.bottom && label.bottom > other.top));
+        return { milestones, overlap };
+      })()`);
+      assert.equal(layout.overlap, false, JSON.stringify({ width, layout }));
+      assert.ok(layout.milestones.every(label => label.within && label.gap >= 9), JSON.stringify({ width, layout }));
+    }
     await click('.back');
     await checkPage('.cta');
     await navigate(pathToFileURL(resolve(__dirname, '../offline.html')).href + '#presentation');

@@ -23,17 +23,11 @@ const routePoints = [
 
 function drawLandscape(canvas) {
   const context = canvas.getContext('2d');
-  const sky = context.createLinearGradient(0, 0, 0, 348);
-  sky.addColorStop(0, '#102941');
-  sky.addColorStop(.56, '#1b3d58');
-  sky.addColorStop(1, '#557990');
-  context.fillStyle = sky;
-  context.fillRect(0, 0, 720, 348);
-  const light = context.createRadialGradient(630, 52, 4, 630, 52, 265);
-  light.addColorStop(0, '#a4c3d64a');
-  light.addColorStop(1, '#a4c3d600');
-  context.fillStyle = light;
-  context.fillRect(0, 0, 720, 348);
+  const gradient = (x1, y1, x2, y2, stops) => {
+    const fill = context.createLinearGradient(x1, y1, x2, y2);
+    stops.forEach(([position, color]) => fill.addColorStop(position, color));
+    return fill;
+  };
   const polygon = (fill, points) => {
     context.fillStyle = fill;
     context.beginPath();
@@ -41,15 +35,70 @@ function drawLandscape(canvas) {
     context.closePath();
     context.fill();
   };
-  polygon('#385c75', [[0,240],[94,176],[144,204],[253,126],[303,157],[355,111],[448,189],[519,137],[584,169],[720,119],[720,348],[0,348]]);
-  polygon('#2b506b', [[0,270],[85,209],[152,241],[238,193],[271,210],[339,155],[433,209],[493,178],[545,216],[720,152],[720,348],[0,348]]);
-  polygon('#487594', [[0,338],[149,273],[218,259],[293,211],[339,227],[449,151],[498,175],[523,169],[631,82],[720,146],[720,348],[0,348]]);
-  polygon('#719bb6', [[449,151],[498,175],[523,169],[631,82],[606,138],[561,189],[566,158],[496,209],[481,187]]);
-  polygon('#9dbdce', [[590,116],[631,82],[668,109],[644,107],[626,120],[631,97]]);
-  polygon('#335975', [[0,348],[81,321],[178,299],[205,313],[308,257],[348,274],[442,213],[477,232],[589,179],[611,202],[658,146],[720,171],[720,348]]);
-  polygon('#234861', [[0,348],[157,330],[238,340],[355,291],[413,310],[527,254],[567,272],[664,225],[720,260],[720,348]]);
-  polygon('#183a53', [[0,348],[208,348],[289,330],[345,345],[481,303],[543,317],[661,274],[720,291],[720,348]]);
-  return context;
+  context.fillStyle = gradient(0, 10, 90, 340, [[0, '#102941'], [.52, '#1b4160'], [.82, '#4e7896'], [1, '#839faf']]);
+  context.fillRect(0, 0, 720, 348);
+
+  const haze = context.createRadialGradient(613, 148, 10, 613, 148, 365);
+  haze.addColorStop(0, '#c7b39b61');
+  haze.addColorStop(.53, '#81aaca33');
+  haze.addColorStop(1, '#81aaca00');
+  context.fillStyle = haze;
+  context.fillRect(0, 0, 720, 348);
+
+  function range(ridge, stops) {
+    polygon(gradient(0, ridge[0][1] - 80, 0, 348, stops), [...ridge, [720, 348], [0, 348]]);
+  }
+  range([[0, 245], [54, 228], [87, 232], [151, 199], [199, 209], [252, 181], [312, 207], [354, 179], [407, 207], [460, 186], [505, 212], [574, 171], [620, 192], [666, 172], [720, 197]],
+    [[0, '#6389a3'], [1, '#355972']]);
+  range([[0, 269], [42, 260], [72, 243], [119, 260], [169, 231], [202, 242], [235, 225], [282, 246], [332, 210], [365, 218], [392, 202], [445, 232], [504, 202], [573, 237], [622, 194], [720, 236]],
+    [[0, '#487390'], [1, '#294761']]);
+  range([[0, 298], [42, 289], [91, 267], [131, 270], [182, 242], [223, 258], [273, 248], [309, 267], [367, 223], [395, 207], [415, 228], [451, 239], [503, 212], [565, 253], [633, 219], [720, 245]],
+    [[0, '#365f82'], [1, '#193850']]);
+
+  const mist = gradient(0, 216, 0, 330, [[0, '#83aed100'], [.45, '#83aed151'], [1, '#83aed100']]);
+  polygon(mist, [[0, 224], [161, 238], [304, 235], [457, 257], [720, 203], [720, 306], [451, 296], [228, 313], [0, 298]]);
+
+  range([[0, 335], [100, 312], [153, 318], [235, 287], [286, 296], [338, 260], [397, 227], [448, 215], [480, 190], [505, 196], [539, 161], [563, 150], [598, 121], [630, 93], [652, 119], [671, 129], [690, 150], [720, 156]],
+    [[0, '#527e9f'], [.57, '#2a5374'], [1, '#102942']]);
+
+  const blueSnow = gradient(530, 106, 503, 262, [[0, '#d5e7f0'], [.36, '#86aec9'], [1, '#426d90']]);
+  polygon(blueSnow, [[630, 93], [620, 123], [611, 131], [599, 155], [583, 161], [553, 195], [535, 190], [507, 224], [516, 199], [485, 214], [502, 195], [539, 161], [563, 150], [594, 126]]);
+  polygon('#a8c6d8', [[629, 96], [607, 126], [612, 115], [583, 145], [562, 154], [576, 150], [544, 177], [558, 155], [592, 128]]);
+  polygon('#4d7ca0', [[619, 118], [608, 145], [605, 139], [583, 174], [585, 156], [552, 193], [570, 164], [592, 151]]);
+  polygon('#719ab6', [[591, 151], [579, 176], [559, 188], [539, 207], [548, 191], [522, 213], [540, 182], [555, 177]]);
+  polygon('#2b5578', [[628, 101], [626, 143], [600, 182], [612, 175], [586, 216], [582, 197], [546, 239], [562, 208], [603, 157]]);
+  const goldSnow = gradient(646, 97, 679, 181, [[0, '#fff0d7'], [.38, '#e8bd9e'], [1, '#7296b1']]);
+  polygon(goldSnow, [[630, 93], [652, 119], [671, 129], [690, 150], [720, 156], [720, 191], [695, 170], [695, 178], [677, 158], [664, 153], [650, 137], [651, 155], [641, 141], [637, 124]]);
+  polygon('#f3d4b6', [[632, 96], [653, 126], [661, 132], [675, 146], [664, 140], [670, 153], [650, 134], [642, 116]]);
+  polygon('#7e92a4', [[642, 119], [667, 153], [685, 163], [705, 188], [688, 179], [679, 173], [659, 156], [662, 165], [649, 148]]);
+  polygon('#345976', [[676, 146], [703, 165], [720, 174], [720, 196], [699, 173], [703, 183]]);
+
+  range([[0, 348], [90, 324], [159, 326], [227, 312], [285, 312], [323, 277], [353, 265], [386, 243], [417, 258], [442, 265], [477, 283], [525, 267], [559, 281], [591, 257], [626, 256], [668, 235], [720, 256]],
+    [[0, '#466f91'], [.54, '#244b6b'], [1, '#102d47']]);
+  polygon(gradient(377, 241, 445, 293, [[0, '#f1d5bf'], [.42, '#a4b5c1'], [1, '#466f91']]),
+    [[386, 243], [417, 258], [442, 265], [477, 283], [444, 276], [425, 272], [417, 276], [405, 263], [391, 257], [368, 269], [377, 255]]);
+  polygon('#698eaa', [[386, 246], [383, 260], [352, 286], [362, 271], [330, 286], [350, 269]]);
+  polygon('#315a7a', [[387, 250], [395, 265], [407, 274], [420, 287], [403, 280], [404, 286], [387, 273], [371, 288], [376, 275]]);
+
+  // Two pine silhouettes follow the lower ridges, with repeatable spacing and height.
+  function treeLine(ridge, color, seed) {
+    range(ridge, [[0, color], [1, color]]);
+    ridge.slice(1).forEach(([endX, endY], index) => {
+      const [startX, startY] = ridge[index];
+      for (let x = startX + 4; x < endX; x += 5 + (seed % 6)) {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        const y = startY + (endY - startY) * (x - startX) / (endX - startX);
+        const height = 4 + seed % 14;
+        const width = height * .24;
+        polygon(color, [[x - width, y + 1], [x - width * .57, y - height * .42], [x - width * .66, y - height * .42], [x, y - height], [x + width * .66, y - height * .42], [x + width * .57, y - height * .42], [x + width, y + 1]]);
+      }
+    });
+  }
+  treeLine([[0, 339], [96, 330], [201, 343], [312, 314], [423, 331], [565, 307], [662, 278], [720, 280]], '#153650', 37);
+  treeLine([[0, 345], [110, 343], [235, 345], [356, 342], [470, 329], [562, 332], [672, 304], [720, 300]], '#102b43', 82);
+
+  context.fillStyle = gradient(0, 311, 0, 348, [[0, '#10294100'], [1, '#102941b3']]);
+  context.fillRect(0, 311, 720, 37);
 }
 
 function trailPoint(position) {
@@ -97,8 +146,13 @@ function paintTrail(context, landscape, position) {
     context.lineJoin = 'round';
     context.stroke();
   };
-  strokeTrail(1, '#c7dae8', 7);
-  strokeTrail(position, '#ff6481', 9);
+  strokeTrail(1, '#091f3555', 12);
+  strokeTrail(1, '#d4e7f3', 7);
+  context.save();
+  context.shadowBlur = 11;
+  context.shadowColor = '#ff4b7e';
+  strokeTrail(position, '#ff658c', 9);
+  context.restore();
   [.15, .64, 1, position].forEach((stop, index) => {
     const marker = index === 3;
     context.beginPath();
@@ -152,6 +206,13 @@ function mountMember(container) {
   error.id = container.id + '-amount-error';
   amount.setAttribute('aria-describedby', error.id);
   const peaks = [...container.querySelectorAll('.peak')];
+  const milestonePositions = { minimum: .15, statement: .64, current: 1 };
+  const canvas = find('canvas');
+  peaks.forEach(button => {
+    const [x, y] = trailPoint(milestonePositions[button.dataset.milestone]);
+    button.style.setProperty('--point-x', x / canvas.width * 100 + '%');
+    button.style.setProperty('--point-y', y / canvas.height * 100 + '%');
+  });
   const actions = [...container.querySelectorAll('[data-payment]')];
   const metrics = [...container.querySelectorAll('[data-metric]')];
   const memberGuide = find('.member-guide');
@@ -160,7 +221,7 @@ function mountMember(container) {
   const estimate = find('.estimate strong');
   const scenario = find('.member-scenario');
   const due = find('.due');
-  const { context, landscape } = createLandscapeContext(find('canvas'));
+  const { context, landscape } = createLandscapeContext(canvas);
   let shown = toTrail(state.account, state.payment);
   let frame = 0;
   let activePointer = null;
@@ -220,6 +281,7 @@ function mountMember(container) {
     due.textContent = 'Due ' + formatDate(account.due);
     range.max = (account.current / 100).toFixed(2);
     range.value = (payment / 100).toFixed(2);
+    range.style.setProperty('--range-fill', result.covered + '%');
     range.disabled = account.current === 0;
     range.setAttribute('aria-valuetext', money(payment));
     trail.setAttribute('aria-valuemin', '0');
