@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Mountain Ascent is an independent educational credit card payment concept.">
+<title>Mountain Ascent</title>
+<style>
+:root{color-scheme:dark;--navy:#0a192a;--navy-raised:#12283e;--line:#2c4358;--ink:#13263a;--muted:#b2c4d3;--paper:#f7f9fc;--crimson:#b41842;--rose:#ff7792;--teal:#94efdc;--amber:#ffd78d;font-family:Inter,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 85% 0%,#1c344c 0%,transparent 52%),var(--navy);color:#f6f9fd;line-height:1.5}
+[hidden]{display:none!important}
+a{color:inherit;text-underline-offset:.22em}
+button,input,select{font:inherit}
+button,.button{cursor:pointer;display:inline-flex;justify-content:center;align-items:center;gap:.6em;border-radius:9px;padding:.65em .95em;border:1px solid var(--line);background:#162c42;color:#fff;font-weight:700;text-decoration:none;line-height:1.25}
+button:hover,.button:hover{background:#263f55}
+button.primary,.primary{background:var(--crimson);border-color:var(--crimson);color:white}
+button.primary:hover,.primary:hover{background:#981338}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[role=slider]:focus-visible{outline:3px solid #67c8eb;outline-offset:3px}
+.skip{position:fixed;z-index:5;top:-70px;left:12px;background:#fff;color:#102337;padding:8px 12px}.skip:focus{top:10px}
+.site-header{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px clamp(20px,4vw,60px);border-bottom:1px solid var(--line);background:#0a192ae0}
+.site-header a{text-decoration:none}.site-header nav{display:flex;flex-wrap:wrap;gap:5px 16px;justify-content:center;font-size:.86rem}.site-header nav a{color:#beccda;padding-block:5px}.site-header nav a[aria-current]{color:#fff;text-decoration:underline;text-decoration-color:var(--rose);text-decoration-thickness:2px}.site-header nav a:hover,.back:hover{color:white}.brand{font-weight:800;white-space:nowrap}.brand span,.member-logo{color:var(--rose);margin-right:.28em}.back{font-size:.79rem;color:var(--muted);white-space:nowrap}
+main{flex:1;min-width:0}main:focus{outline:none}.shell{width:min(1160px,calc(100% - 48px));margin:auto}.kicker{margin:0;color:var(--rose);font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+h1,h2,p,dl,dd{margin:0}h1{font-size:clamp(2.45rem,6vw,5rem);line-height:1.03;letter-spacing:-.067em}h2{line-height:1.17;letter-spacing:-.025em}p{color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.outline{background:transparent}
+.hero{width:min(1280px,calc(100% - 48px));margin:auto;display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,5vw,80px);align-items:center;padding:clamp(44px,9vw,126px) 0 64px}.hero h1{margin:14px 0 20px}.hero h1 span{color:var(--rose)}.hero-copy>p:not(.kicker){max-width:49ch;font-size:clamp(1rem,1.6vw,1.15rem)}.hero .actions{margin-top:24px}
+.hero-card{border:1px solid #4c6478;border-radius:20px;overflow:hidden;box-shadow:0 18px 55px #030c16a0;background:#f5f8fc;color:var(--ink)}.hero-art{position:relative;aspect-ratio:1.65}.hero-art canvas{width:100%;height:100%;position:absolute}.hero-card-content{position:absolute;left:6%;top:7%;display:grid;color:#fff}.hero-card-content strong{font-size:clamp(1.65rem,4vw,3.3rem);line-height:1.02;margin:5px 0;font-variant-numeric:tabular-nums}.hero-card-content span{font-size:.8rem}.hero-metrics{display:grid;grid-template-columns:1fr 1fr;padding:14px 6%;gap:10px;font-size:.8rem}.hero-metrics strong{display:block;font-size:1.2rem}.hero-metrics span:first-child strong{color:#955304}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:24px 0 52px;border-top:1px solid var(--line)}.benefits h2{font-size:1.03rem;margin-bottom:6px}.benefits p{font-size:.92rem}
+footer{margin-top:10px;border-top:1px solid var(--line);padding:13px 22px;text-align:center;color:var(--muted);font-size:.72rem}
+.demo{display:grid;grid-template-columns:1fr minmax(325px,440px);gap:clamp(28px,7vw,100px);align-items:center;padding:36px 0}.demo-copy h1,.editorial h1{margin:10px 0 17px}.demo-copy>p:not(.kicker),.editorial>p:not(.kicker){max-width:58ch;font-size:1.07rem}.demo-copy .actions{margin-top:14px}.quiet{background:transparent}.demo-copy details,.present-report details{margin-top:15px;font-size:.83rem}summary{cursor:pointer}details p{max-width:70ch;margin-top:7px}
+.device{min-width:0;border-radius:23px;overflow:hidden;box-shadow:0 20px 60px #040c17aa;border:1px solid #4c6478}.member{background:#102941;color:#fff}.member-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 15px 7px;font-weight:760;font-size:.87rem}.demo-label{color:#d2dfeb;font-weight:500;font-size:.69rem}.member-intro{display:flex;justify-content:space-between;align-items:center;gap:7px;padding:3px 15px 8px}.member-intro p,.due{font-size:.72rem;color:#c7dceb}.member-intro h2{font-size:1.16rem}.due{text-align:right}.landscape{position:relative;aspect-ratio:720/348;overflow:hidden}.landscape canvas{position:absolute;width:100%;height:100%;pointer-events:none}.trail-input{position:absolute;inset:2px;touch-action:none;cursor:grab;border-radius:5px}.trail-input:active{cursor:grabbing}
+.peak{position:absolute;display:grid;text-align:left;justify-items:start;gap:0;border:0;border-radius:4px;background:#0a2033e8;padding:4px 6px;font-size:clamp(.64rem,1vw,.72rem);box-shadow:0 1px 5px #10233777;line-height:1.18;min-height:44px}.peak small{color:#c8deed;font-size:.88em}.peak b{color:#fff}.peak[aria-pressed=true]{box-shadow:inset 0 -2px var(--rose)}.base{left:6%;bottom:27%}.ridge{left:51%;bottom:54%}.summit{right:3%;top:3%;text-align:right;justify-items:end}.trail-hint{color:#c8dbea;font-size:.66rem;padding:4px 11px 7px}
+.member-main{background:var(--paper);color:var(--ink);color-scheme:light;border-radius:16px 16px 0 0;padding:11px 14px 14px}.amount-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.amount-label,.estimate{min-width:0;font-size:.72rem;font-weight:750;display:grid}.amount-entry{font-size:clamp(1.2rem,3vw,1.9rem);line-height:1.15;display:flex;align-items:center;gap:2px;min-width:0;font-weight:800}.payment-amount{width:100%;min-width:0;color:var(--ink);background:#fff;border:1px solid #bacad6;border-radius:6px;padding:2px 5px;font-variant-numeric:tabular-nums}.estimate{text-align:right}.estimate strong{font-size:1.23rem;color:#8c4e06}.payment-range{width:100%;accent-color:var(--crimson);margin:8px 0 4px;cursor:pointer;height:24px}.member-metrics{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;border-block:1px solid #d5dfe7;padding:6px 0}.member-metrics dt{font-size:.69rem;color:#455d70}.member-metrics dd{font-size:.84rem;font-weight:800;font-variant-numeric:tabular-nums}.member-guide{background:#e8eff6;border-radius:8px;margin:8px 0;padding:7px 8px;font-size:.76rem}.member-guide p{color:#2c465b;line-height:1.3}.member-guide.achieved{background:#d9f2ec}.member-guide.achieved strong{color:#0b6354;display:inline-block;animation:arrive .32s ease-out}.payment-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.payment-actions button:not(.primary){color:var(--ink);background:white;border-color:#8297a8}.payment-actions button:hover:not(.primary){background:#e7eff6}.payment-actions button{font-size:.77rem;min-height:40px}.error{color:#ffacc0;font-size:.82rem}.error:empty{display:none}.amount-error{color:#9f173a}
+.presentation{width:min(1370px,calc(100% - 48px));margin:auto;padding:17px 0}.present-toolbar{display:flex;align-items:end;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}.present-toolbar h1{font-size:clamp(1.55rem,3.2vw,2.8rem);margin-right:auto}.present-toolbar label{display:grid;font-size:.76rem;color:var(--muted)}.present-toolbar button,.present-toolbar select{font-size:.82rem;padding:7px 10px}.present-layout{display:grid;grid-template-columns:minmax(320px,410px) minmax(0,1fr);gap:clamp(24px,6vw,94px);align-items:center;max-width:1190px;margin:19px auto 0}.framed{border:8px solid #060e18;border-top-width:13px;outline:1px solid #64788a;border-radius:29px}.present-report{min-width:0}.present-selected{color:#fff;font-size:clamp(2.45rem,6vw,6rem);font-weight:800;line-height:1.05;letter-spacing:-.06em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.present-selected span{display:block;font-size:1rem;color:var(--muted);letter-spacing:0;font-weight:550;margin:0 0 13px}.leader-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.leader-metrics div,.leader-guide{padding:12px;border:1px solid var(--line);border-radius:10px;background:#11283c}.leader-metrics dt{color:var(--muted);font-size:.79rem;line-height:1.25}.leader-metrics dd{font-size:clamp(1rem,2vw,1.75rem);font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.amber{color:var(--amber)}.positive{color:var(--teal)}.leader-guide{margin:12px 0}.leader-guide h2{font-size:1.15rem;color:var(--teal)}.leader-guide p{margin-top:4px}.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.quick button{font-size:.86rem}.quick button[aria-pressed=true]{border-color:var(--rose);background:#532139}
+.editorial{padding:48px 0}.editorial h1{font-size:clamp(2.3rem,5vw,4.2rem)}.scenario-layout,.business-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:20px;margin-top:25px}.business-grid{grid-template-columns:1fr 1fr}.surface{border:1px solid var(--line);padding:20px;border-radius:13px;background:#11283c}.surface p,.surface ul{color:#c8d7e4;margin-top:8px}.surface .actions{margin-top:14px}.surface h2,.scenario-layout h2{font-size:1.2rem}.presets,.form-grid{display:grid;gap:9px;margin-top:12px}.presets button{justify-content:space-between;text-align:left}.presets small{color:#c7dceb}.form-grid{grid-template-columns:1fr 1fr}.form-grid label,dialog label{display:grid;gap:3px;color:#c8d7e4;font-size:.89rem}.form-grid input,select,dialog input{width:100%;min-width:0;padding:8px;border-radius:6px;border:1px solid #59748b;background:#0c1c2d;color:white}
+dialog{width:min(460px,calc(100% - 28px));border:1px solid #587188;border-radius:15px;background:#132a40;color:white;padding:22px;box-shadow:0 20px 80px #000a}dialog::backdrop{background:#020c16bd}dialog h2{margin:8px 0 12px}dialog dl{margin:10px 0;display:grid;grid-template-columns:1fr auto;gap:7px;font-size:.9rem}dialog dd{font-weight:700;text-align:right}dialog label{margin-bottom:12px}dialog .actions{margin-top:15px}dialog .notice{margin-top:8px;font-size:.83rem}
+@keyframes arrive{from{transform:translateY(4px);opacity:.46}to{transform:translateY(0);opacity:1}}
+@media(max-width:970px){.site-header{flex-wrap:wrap}.site-header nav{order:3;width:100%;justify-content:flex-start}.leader-metrics{grid-template-columns:1fr}.leader-metrics div{display:flex;align-items:center;justify-content:space-between;gap:10px}}
+@media(max-width:710px){.hero,.demo,.present-layout,.scenario-layout,.business-grid,.benefits{grid-template-columns:1fr}.hero{padding-bottom:30px}.benefits{gap:16px;padding-bottom:28px}.device{width:min(100%,430px);margin:auto}.present-toolbar h1{width:100%}.demo,.editorial{padding-top:26px}.present-report{padding-bottom:10px}.shell,.hero,.presentation{width:calc(100% - 30px)}.site-header{padding:12px 15px}.site-header nav{gap:2px 11px}.form-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+.viewport-presentation .site-header{display:none}.viewport-presentation #toggle-nav{display:none}
+</style>
+
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <a class="brand" href="#home"><span aria-hidden="true">▲</span> Mountain Ascent</a>
+  <nav aria-label="Main navigation"><a href="#home">Home</a><a href="#demo">Interactive Demo</a><a href="#presentation">Presentation Mode</a><a href="#scenarios">Scenario Builder</a><a href="#business">Business Case</a></nav>
+</header>
+<main id="main" tabindex="-1">
+  <section id="home" class="page">
+    <div class="hero">
+      <div class="hero-copy"><p class="kicker">Mountain Ascent / Credit card payments</p><h1>Every payment<br>moves you forward<span>.</span></h1><p>Understand what your credit card payment accomplishes before you make it. Explore how different payment amounts affect your remaining balance and potential interest charges.</p><div class="actions"><a class="button primary" href="#demo">Explore the Demo <span aria-hidden="true">↗</span></a><a class="button outline" href="#presentation">Presentation Mode</a></div></div>
+      <div class="hero-card"><div class="hero-art"><canvas id="hero-landscape" width="720" height="348" aria-hidden="true"></canvas><div class="hero-card-content"><p class="kicker">Payment preview</p><strong>$500.00</strong><span>Selected payment</span></div></div><div class="hero-metrics"><span>Estimated interest<strong>$8.63</strong></span><span>Remaining card balance<strong>$600.00</strong></span></div></div>
+    </div>
+    <div class="benefits shell">
+      <article><h2>Payment clarity</h2><p>See what your payment covers and what balance remains.</p></article>
+      <article><h2>Interest transparency</h2><p>See how the estimated interest changes as you adjust your payment.</p></article>
+      <article><h2>Financial confidence</h2><p>Compare payment amounts before reviewing a simulated payment.</p></article>
+    </div>
+  </section>
+  <section id="demo" class="page shell demo" hidden>
+    <div class="demo-copy"><p class="kicker">Interactive demo</p><h1>Find your next milestone.</h1><p>Move along the trail, choose a milestone or enter a payment amount to see what changes.</p><details><summary>How estimated interest works</summary><p class="model-note"></p></details><div class="actions"><a href="#scenarios">Change scenario</a><button class="quiet" data-reset>Reset demo</button></div></div>
+    <div id="demo-device" class="device"></div>
+  </section>
+  <section id="presentation" class="page presentation" hidden>
+    <div class="present-toolbar"><h1>Presentation Mode</h1><label>Scenario <select id="present-scenario"></select></label><div class="actions"><button id="fullscreen">Fullscreen</button><button id="toggle-nav" aria-controls="site-header" aria-expanded="true">Hide navigation</button><button data-reset>Reset demo</button></div></div>
+    <div class="present-layout">
+      <div id="present-device" class="device framed"></div>
+      <div class="present-report">
+        <p class="kicker">Payment impact</p><p class="present-selected"><output id="leader-payment">$500.00</output><span>Selected payment</span></p>
+        <dl class="leader-metrics"><div><dt>Estimated interest</dt><dd id="leader-interest" class="amber"></dd></div><div><dt>Remaining card balance</dt><dd id="leader-balance"></dd></div><div><dt>Estimated interest savings vs. minimum</dt><dd id="leader-savings" class="positive"></dd></div></dl>
+        <div class="leader-guide"><h2 id="leader-milestone"></h2><p id="leader-guidance"></p></div>
+        <div class="quick" aria-label="Quick demonstration payments"><button data-quick="minimum">Minimum Payment</button><button data-quick="partial">Partial Payment</button><button data-quick="statement">Statement Balance</button><button data-quick="current">Full Balance</button></div>
+        <details><summary>Interest assumptions</summary><p class="model-note"></p></details>
+      </div>
+    </div>
+  </section>
+  <section id="scenarios" class="page shell editorial" hidden>
+    <p class="kicker">Scenario builder</p><h1>Configure a fictional account.</h1><p>Start with a preset or enter fictional values to demonstrate a different payment decision.</p>
+    <div class="scenario-layout">
+      <div><h2>Fictional presets</h2><div id="presets" class="presets"></div></div>
+      <form id="scenario-form" class="surface">
+        <h2>Account settings</h2>
+        <div class="form-grid">
+          <label>Current balance ($)<input name="current" type="number" min="0" max="1000000" step=".01" required></label>
+          <label>Statement balance ($)<input name="statement" type="number" min="0" max="1000000" step=".01" required></label>
+          <label>Minimum payment ($)<input name="minimum" type="number" min="0" max="1000000" step=".01" required></label>
+          <label>Purchase APR (%)<input name="apr" type="number" min="0" max="100" step=".01" required></label>
+          <label>Payment due date<input name="due" type="date" required></label>
+        </div>
+        <p id="scenario-error" class="error" role="alert"></p>
+        <div class="actions"><button class="primary" value="demo">Apply &amp; explore demo</button><button value="presentation">Apply &amp; present</button></div>
+      </form>
+    </div>
+  </section>
+  <section id="business" class="page shell editorial" hidden>
+    <p class="kicker">Business case</p><h1>Make payment decisions easier to understand.</h1>
+    <div class="business-grid"><article class="surface"><h2>The problem</h2><p>Traditional credit card payment screens can ask members to interpret minimum payments, statement balances, current balances and interest with limited guidance.</p></article><article class="surface"><h2>Proposed solution</h2><p>Mountain Ascent pairs a familiar payment form with a milestone trail and immediate estimates, so members can see the consequences of a payment before reviewing it.</p></article><article class="surface"><h2>Potential benefits</h2><ul><li>Improved financial literacy and interest transparency</li><li>Greater payment confidence and less confusion about balances</li><li>Stronger digital banking engagement and support for long-term financial wellness</li></ul><p>These are proposed benefits for evaluation.</p></article><article class="surface"><h2>What to measure</h2><ul><li>Member comprehension of balance types and grace periods</li><li>Usability task completion and reported payment confidence</li><li>Volume and themes of payment-related support inquiries</li></ul></article></div>
+  </section>
+</main>
+<footer id="disclaimer">Mountain Ascent is an independent, unofficial product concept for demonstration and educational purposes. All account information is fictional. Interest estimates are illustrative. No actual financial transactions are processed.</footer>
+<dialog id="payment-dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
+<template id="member-template">
+  <div class="member">
+    <header class="member-header"><span><span class="member-logo" aria-hidden="true">▲</span> Mountain Ascent</span><span class="demo-label">Fictional account</span></header>
+    <div class="member-intro"><div><p>Credit card payment</p><h2 class="member-scenario">Everyday Spending</h2></div><div class="due"></div></div>
+    <div class="landscape">
+      <canvas width="720" height="348" aria-hidden="true"></canvas>
+      <div class="trail-input" role="slider" tabindex="0" aria-label="Mountain trail payment" aria-describedby="trail-hint"></div>
+      <button class="peak base" data-milestone="minimum"><span>Base Camp</span><small>Minimum Payment</small><b></b></button>
+      <button class="peak ridge" data-milestone="statement"><span>Ridgeline</span><small>Statement Balance</small><b></b></button>
+      <button class="peak summit" data-milestone="current"><span>Summit</span><small>Full Balance</small><b></b></button>
+    </div>
+    <p id="trail-hint" class="trail-hint">Milestones are spaced for readability. Use arrow keys on the trail or slider.</p>
+    <div class="member-main">
+      <div class="amount-row"><label class="amount-label">Payment amount <span class="amount-entry"><span aria-hidden="true">$</span><input class="payment-amount" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"></span></label><div class="estimate"><span>Estimated interest</span><strong></strong></div></div>
+      <p class="amount-error error" aria-live="polite"></p>
+      <input class="payment-range" type="range" min="0" step=".01" aria-label="Payment amount slider">
+      <dl class="member-metrics"><div><dt>Card balance left</dt><dd data-metric="remaining"></dd></div><div><dt>Statement balance left</dt><dd data-metric="statement"></dd></div><div><dt>Balance covered</dt><dd data-metric="covered"></dd></div><div><dt>More to cover statement</dt><dd data-metric="statement"></dd></div></dl>
+      <div class="member-guide"><strong class="milestone"></strong><p class="guidance"></p></div>
+      <div class="payment-actions"><button data-payment="schedule">Schedule Payment</button><button class="primary" data-payment="review">Review Payment</button></div>
+    </div>
+  </div>
+</template>
+<script>
+'use strict';
+
+const AscentModel = (() => {
+  // All balances and payments use integer cents. APR uses hundredths of a percent.
+  const presets = [
+    { name: 'Everyday Spending', current: 110000, statement: 100000, minimum: 3500, apr: 2099 },
+    { name: 'Higher Balance', current: 525000, statement: 500000, minimum: 12500, apr: 2499 },
+    { name: 'Low Balance', current: 35000, statement: 30000, minimum: 2500, apr: 1799 },
+    { name: 'Debt Reduction', current: 1050000, statement: 1000000, minimum: 25000, apr: 2299 }
+  ];
+  const format = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+  const money = cents => format.format(cents / 100);
+  const parse = value => {
+    const match = /^(?:(\d+)(?:\.(\d{0,2}))?|\.(\d{1,2}))$/.exec(value.trim());
+    if (!match) return NaN;
+    const cents = Number(match[1] || 0) * 100 + Number((match[2] || match[3] || '').padEnd(2, '0'));
+    return Number.isSafeInteger(cents) ? cents : NaN;
+  };
+  const dateKey = (offset = 0) => {
+    const date = new Date();
+    date.setDate(date.getDate() + offset);
+    return [date.getFullYear(), date.getMonth() + 1, date.getDate()]
+      .map(part => String(part).padStart(2, '0')).join('-');
+  };
+  const interest = (account, payment) =>
+    Math.round(Math.max(0, account.statement - payment) * account.apr * 30 / 3650000);
+
+  function impact(account, payment) {
+    const statement = Math.max(0, account.statement - payment);
+    const estimate = interest(account, payment);
+    return {
+      statement,
+      remaining: account.current - payment,
+      estimate,
+      covered: account.current ? payment * 100 / account.current : 0,
+      savings: interest(account, account.minimum) - estimate
+    };
+  }
+
+  function guidance(account, payment, statement) {
+    if (!account.current) return ['No balance due', 'This fictional account has no outstanding card balance.'];
+    if (payment < account.minimum) return ['Below minimum payment', 'This amount is below the minimum payment due. Add ' + money(account.minimum - payment) + ' to reach the minimum.'];
+    if (payment === account.current) return ['⚑ Summit · Full balance', 'This payment covers your current outstanding balance. Paying the statement on time can avoid purchase interest when an applicable grace period is maintained.'];
+    if (payment >= account.statement) return ['✓ Ridgeline · Statement covered', 'Paying the statement balance in full and on time can avoid purchase interest when an applicable grace period is maintained.'];
+    if (payment && payment === account.minimum) return ['Base Camp · Minimum payment', 'This covers the required amount due. The remaining balance may accrue interest.'];
+    return ['On the trail · Partial payment', 'Paying more reduces your balance and estimated interest. Add ' + money(statement) + ' to cover the statement.'];
+  }
+
+  function validate(account) {
+    const { current, statement, minimum, apr, due } = account;
+    if (![current, statement, minimum].every(value => Number.isSafeInteger(value) && value >= 0 && value <= 100000000)) return 'Enter balances from $0 to $1,000,000 with up to two decimal places.';
+    if (statement > current) return 'The statement balance must be at or below the current balance in this model.';
+    if (minimum > statement) return 'The minimum payment must be at or below the statement balance.';
+    if (!Number.isSafeInteger(apr) || apr < 0 || apr > 10000) return 'Enter an APR from 0% to 100% with up to two decimal places.';
+    const date = new Date(due + 'T00:00:00Z');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(due) || !Number.isFinite(+date) || date.toISOString().slice(0, 10) !== due || due < dateKey()) return 'Choose a valid payment due date today or later.';
+    return '';
+  }
+
+  // Piecewise mapping gives each distinct payment milestone its own trail segment.
+  const stops = account => [[0, 0], [.15, account.minimum], [.64, account.statement], [1, account.current]];
+  function interpolate(points, value) {
+    const next = points.findIndex(point => point[0] >= value);
+    if (next < 0) return points.at(-1)[1];
+    if (next === 0) return points[0][1];
+    const [x1, y1] = points[next - 1];
+    const [x2, y2] = points[next];
+    return y1 + (value - x1) * (y2 - y1) / (x2 - x1);
+  }
+  const toTrail = (account, amount) => interpolate(stops(account).reverse().map(([position, cents]) => [cents, position]).reverse()
+    .filter(([cents], index, points) => points[index + 1]?.[0] !== cents), amount);
+  const fromTrail = (account, position) => Math.round(interpolate(stops(account), position));
+
+  return { presets, money, parse, dateKey, impact, guidance, validate, toTrail, fromTrail };
+})();
+
+if (typeof module !== 'undefined') module.exports = AscentModel;
+
+'use strict';
+
+const { presets, money, parse, dateKey, impact, guidance, validate, toTrail, fromTrail } = AscentModel;
+const get = selector => document.querySelector(selector);
+const all = selector => [...document.querySelectorAll(selector)];
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const memberTemplate = get('#member-template');
+const dialog = get('#payment-dialog');
+const dialogContent = get('#dialog-content');
+const form = get('#scenario-form');
+const scenarioSelector = get('#present-scenario');
+const defaultAccount = () => ({ ...presets[0], due: dateKey(21) });
+const state = { account: defaultAccount(), payment: 50000, preset: '0' };
+const modelNote = 'Estimated interest equals the remaining statement balance × purchase APR × 30 ÷ 365. This educational model assumes an eligible purchase grace period, a fictional 30-day estimation period and timely payment. Actual interest depends on issuer policies, transaction dates, daily balances, prior balances and applicable grace periods.';
+
+all('.model-note').forEach(element => { element.textContent = modelNote; });
+
+const routePoints = [
+  [0, 21, 320], [.15, 133, 278], [.25, 221, 266], [.35, 289, 221],
+  [.47, 348, 209], [.57, 398, 174], [.64, 461, 162], [.73, 503, 169],
+  [.82, 551, 146], [.91, 592, 110], [1, 632, 94]
+];
+
+function drawLandscape(canvas) {
+  const context = canvas.getContext('2d');
+  const sky = context.createLinearGradient(0, 0, 0, 348);
+  sky.addColorStop(0, '#102941');
+  sky.addColorStop(.56, '#1b3d58');
+  sky.addColorStop(1, '#557990');
+  context.fillStyle = sky;
+  context.fillRect(0, 0, 720, 348);
+  const light = context.createRadialGradient(630, 52, 4, 630, 52, 265);
+  light.addColorStop(0, '#a4c3d64a');
+  light.addColorStop(1, '#a4c3d600');
+  context.fillStyle = light;
+  context.fillRect(0, 0, 720, 348);
+  const polygon = (fill, points) => {
+    context.fillStyle = fill;
+    context.beginPath();
+    points.forEach(([x, y], index) => index ? context.lineTo(x, y) : context.moveTo(x, y));
+    context.closePath();
+    context.fill();
+  };
+  polygon('#385c75', [[0,240],[94,176],[144,204],[253,126],[303,157],[355,111],[448,189],[519,137],[584,169],[720,119],[720,348],[0,348]]);
+  polygon('#2b506b', [[0,270],[85,209],[152,241],[238,193],[271,210],[339,155],[433,209],[493,178],[545,216],[720,152],[720,348],[0,348]]);
+  polygon('#487594', [[0,338],[149,273],[218,259],[293,211],[339,227],[449,151],[498,175],[523,169],[631,82],[720,146],[720,348],[0,348]]);
+  polygon('#719bb6', [[449,151],[498,175],[523,169],[631,82],[606,138],[561,189],[566,158],[496,209],[481,187]]);
+  polygon('#9dbdce', [[590,116],[631,82],[668,109],[644,107],[626,120],[631,97]]);
+  polygon('#335975', [[0,348],[81,321],[178,299],[205,313],[308,257],[348,274],[442,213],[477,232],[589,179],[611,202],[658,146],[720,171],[720,348]]);
+  polygon('#234861', [[0,348],[157,330],[238,340],[355,291],[413,310],[527,254],[567,272],[664,225],[720,260],[720,348]]);
+  polygon('#183a53', [[0,348],[208,348],[289,330],[345,345],[481,303],[543,317],[661,274],[720,291],[720,348]]);
+  return context;
+}
+
+function trailPoint(position) {
+  const index = routePoints.findIndex(([stop]) => stop >= position);
+  if (index <= 0) return routePoints[0].slice(1);
+  const [start, x1, y1] = routePoints[index - 1];
+  const [end, x2, y2] = routePoints[index];
+  const ratio = (position - start) / (end - start);
+  return [x1 + ratio * (x2 - x1), y1 + ratio * (y2 - y1)];
+}
+
+function positionFromPointer(event, element) {
+  const { left, top, width, height } = element.getBoundingClientRect();
+  const x = (event.clientX - left) / width * 720;
+  const y = (event.clientY - top) / height * 348;
+  let nearest = Infinity;
+  let position = 0;
+  for (let index = 1; index < routePoints.length; index++) {
+    const [start, x1, y1] = routePoints[index - 1];
+    const [end, x2, y2] = routePoints[index];
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const ratio = Math.max(0, Math.min(1, ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy)));
+    const distance = (x - x1 - dx * ratio) ** 2 + (y - y1 - dy * ratio) ** 2;
+    if (distance < nearest) {
+      nearest = distance;
+      position = start + (end - start) * ratio;
+    }
+  }
+  return position;
+}
+
+function paintTrail(context, landscape, position) {
+  context.drawImage(landscape, 0, 0);
+  const strokeTrail = (end, color, width) => {
+    context.beginPath();
+    context.moveTo(...routePoints[0].slice(1));
+    routePoints.slice(1).forEach(([stop, x, y]) => {
+      if (stop < end) context.lineTo(x, y);
+    });
+    context.lineTo(...trailPoint(end));
+    context.strokeStyle = color;
+    context.lineWidth = width;
+    context.lineCap = 'round';
+    context.lineJoin = 'round';
+    context.stroke();
+  };
+  strokeTrail(1, '#c7dae8', 7);
+  strokeTrail(position, '#ff6481', 9);
+  [.15, .64, 1, position].forEach((stop, index) => {
+    const marker = index === 3;
+    context.beginPath();
+    context.arc(...trailPoint(stop), marker ? 15 : 8, 0, Math.PI * 2);
+    context.fillStyle = marker ? '#b41842' : '#284e6b';
+    context.fill();
+    context.strokeStyle = '#fff';
+    context.lineWidth = marker ? 4 : 3;
+    context.stroke();
+    if (marker) {
+      context.fillStyle = '#fff';
+      context.font = 'bold 16px system-ui';
+      context.textAlign = 'center';
+      const [x, y] = trailPoint(stop);
+      context.fillText(stop === 1 ? '⚑' : stop === .64 ? '✓' : '▲', x, y + 5);
+    }
+  });
+}
+
+function createLandscapeContext(canvas) {
+  const landscape = document.createElement('canvas');
+  landscape.width = canvas.width;
+  landscape.height = canvas.height;
+  drawLandscape(landscape);
+  return { context: canvas.getContext('2d'), landscape };
+}
+
+const preview = createLandscapeContext(get('#hero-landscape'));
+paintTrail(preview.context, preview.landscape, toTrail(state.account, state.payment));
+
+function setPayment(amount, editing) {
+  state.payment = Math.max(0, Math.min(state.account.current, amount));
+  render(editing);
+}
+
+function formatDate(value) {
+  return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+    .format(new Date(value + 'T12:00:00'));
+}
+
+function mountMember(container) {
+  container.append(memberTemplate.content.cloneNode(true));
+  const find = selector => container.querySelector(selector);
+  const trail = find('.trail-input');
+  const hint = find('.trail-hint');
+  hint.id = container.id + '-trail-hint';
+  trail.setAttribute('aria-describedby', hint.id);
+  const range = find('.payment-range');
+  const amount = find('.payment-amount');
+  const error = find('.amount-error');
+  error.id = container.id + '-amount-error';
+  amount.setAttribute('aria-describedby', error.id);
+  const peaks = [...container.querySelectorAll('.peak')];
+  const actions = [...container.querySelectorAll('[data-payment]')];
+  const metrics = [...container.querySelectorAll('[data-metric]')];
+  const memberGuide = find('.member-guide');
+  const milestone = find('.milestone');
+  const explanation = find('.guidance');
+  const estimate = find('.estimate strong');
+  const scenario = find('.member-scenario');
+  const due = find('.due');
+  const { context, landscape } = createLandscapeContext(find('canvas'));
+  let shown = toTrail(state.account, state.payment);
+  let frame = 0;
+  let activePointer = null;
+
+  const move = event => setPayment(fromTrail(state.account, positionFromPointer(event, find('.landscape'))));
+  trail.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || activePointer !== null) return;
+    activePointer = event.pointerId;
+    trail.setPointerCapture(event.pointerId);
+    move(event);
+  });
+  trail.addEventListener('pointermove', event => {
+    if (activePointer === event.pointerId) move(event);
+  });
+  trail.addEventListener('pointerup', event => {
+    if (activePointer !== event.pointerId) return;
+    move(event);
+    activePointer = null;
+  });
+  const clearPointer = event => {
+    if (activePointer === event.pointerId) activePointer = null;
+  };
+  trail.addEventListener('pointercancel', clearPointer);
+  trail.addEventListener('lostpointercapture', clearPointer);
+  trail.addEventListener('keydown', event => {
+    const step = Math.max(1, Math.round(state.account.current / 100));
+    const values = {
+      ArrowRight: state.payment + step, ArrowUp: state.payment + step,
+      ArrowLeft: state.payment - step, ArrowDown: state.payment - step,
+      PageUp: state.payment + step * 10, PageDown: state.payment - step * 10,
+      Home: 0, End: state.account.current
+    };
+    if (!Object.hasOwn(values, event.key)) return;
+    event.preventDefault();
+    setPayment(values[event.key]);
+  });
+  range.addEventListener('input', () => setPayment(parse(range.value)));
+  amount.addEventListener('input', () => {
+    const cents = parse(amount.value);
+    if (!Number.isFinite(cents) || cents > state.account.current) {
+      error.textContent = 'Enter an amount from $0.00 to ' + money(state.account.current) + ' with up to two decimal places.';
+      amount.setAttribute('aria-invalid', 'true');
+      actions.forEach(button => { button.disabled = true; });
+      return;
+    }
+    setPayment(cents, amount);
+  });
+  amount.addEventListener('blur', () => {
+    if (!amount.hasAttribute('aria-invalid')) amount.value = (state.payment / 100).toFixed(2);
+  });
+  peaks.forEach(button => button.addEventListener('click', () => setPayment(state.account[button.dataset.milestone])));
+  actions.forEach(button => button.addEventListener('click', () => openPayment(button.dataset.payment)));
+
+  return (result, title, message, editing) => {
+    const { account, payment } = state;
+    scenario.textContent = account.name;
+    due.textContent = 'Due ' + formatDate(account.due);
+    range.max = (account.current / 100).toFixed(2);
+    range.value = (payment / 100).toFixed(2);
+    range.disabled = account.current === 0;
+    range.setAttribute('aria-valuetext', money(payment));
+    trail.setAttribute('aria-valuemin', '0');
+    trail.setAttribute('aria-valuemax', range.max);
+    trail.setAttribute('aria-valuenow', range.value);
+    trail.setAttribute('aria-valuetext', money(payment));
+    if (editing !== amount) amount.value = (payment / 100).toFixed(2);
+    amount.removeAttribute('aria-invalid');
+    error.textContent = '';
+    amount.disabled = account.current === 0;
+    actions.forEach(button => { button.disabled = payment === 0; });
+    peaks.forEach(button => {
+      const value = account[button.dataset.milestone];
+      button.querySelector('b').textContent = money(value);
+      button.setAttribute('aria-pressed', String(payment === value));
+    });
+    estimate.textContent = money(result.estimate);
+    metrics.forEach(element => {
+      const key = element.dataset.metric;
+      element.textContent = key === 'covered' ? result.covered.toFixed(1) + '%' : money(result[key]);
+    });
+    const achieved = account.current > 0 && payment > 0 && payment >= account.statement;
+    if (milestone.textContent !== title) milestone.textContent = title;
+    memberGuide.classList.toggle('achieved', achieved);
+    explanation.textContent = message;
+    cancelAnimationFrame(frame);
+    const target = toTrail(account, payment);
+    if (reducedMotion.matches || container.closest('[hidden]') || activePointer !== null) {
+      shown = target;
+      paintTrail(context, landscape, shown);
+      return;
+    }
+    const start = shown;
+    const time = performance.now();
+    function animate(now) {
+      const progress = Math.min(1, (now - time) / 210);
+      shown = start + (target - start) * (1 - (1 - progress) ** 3);
+      paintTrail(context, landscape, shown);
+      if (progress < 1) frame = requestAnimationFrame(animate);
+    }
+    frame = requestAnimationFrame(animate);
+  };
+}
+
+const members = ['#demo-device', '#present-device'].map(selector => mountMember(get(selector)));
+const quickButtons = all('[data-quick]');
+const quickAmount = key => key === 'partial'
+  ? Math.round((state.account.minimum + state.account.statement) / 2)
+  : state.account[key];
+quickButtons.forEach(button => button.addEventListener('click', () => setPayment(quickAmount(button.dataset.quick))));
+
+function render(editing) {
+  const { account, payment } = state;
+  const result = impact(account, payment);
+  const [title, message] = guidance(account, payment, result.statement);
+  members.forEach(update => update(result, title, message, editing));
+  get('#leader-payment').textContent = money(payment);
+  get('#leader-interest').textContent = money(result.estimate);
+  get('#leader-balance').textContent = money(result.remaining);
+  get('#leader-savings').textContent = money(result.savings);
+  get('#leader-milestone').textContent = title;
+  get('#leader-guidance').textContent = message;
+  quickButtons.forEach(button => button.setAttribute('aria-pressed', String(payment === quickAmount(button.dataset.quick))));
+  scenarioSelector.value = state.preset;
+}
+
+function fillForm(account) {
+  ['current', 'statement', 'minimum', 'apr'].forEach(field => {
+    form.elements.namedItem(field).value = (account[field] / 100).toFixed(2);
+  });
+  form.elements.due.value = account.due;
+  get('#scenario-error').textContent = '';
+}
+
+function apply(account, preset, initialPayment) {
+  state.account = account;
+  state.preset = preset;
+  fillForm(account);
+  setPayment(initialPayment);
+}
+
+const make = (tag, text, className) => {
+  const element = document.createElement(tag);
+  if (text) element.textContent = text;
+  if (className) element.className = className;
+  return element;
+};
+
+presets.forEach((preset, index) => {
+  scenarioSelector.add(new Option(preset.name, String(index)));
+  const button = make('button', preset.name);
+  button.append(make('small', money(preset.current)));
+  button.addEventListener('click', () => {
+    fillForm({ ...preset, due: dateKey(21) });
+    form.elements.current.focus();
+  });
+  get('#presets').append(button);
+});
+scenarioSelector.add(new Option('Custom scenario', 'custom'));
+scenarioSelector.lastElementChild.disabled = true;
+scenarioSelector.addEventListener('change', () => {
+  const preset = presets[Number(scenarioSelector.value)];
+  apply({ ...preset, due: dateKey(21) }, scenarioSelector.value,
+    preset === presets[0] ? 50000 : quickInitial(preset));
+});
+
+function quickInitial(account) {
+  return Math.round((account.minimum + account.statement) / 2);
+}
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const data = new FormData(form);
+  const account = Object.fromEntries(['current', 'statement', 'minimum', 'apr'].map(field => [field, parse(data.get(field))]));
+  account.due = data.get('due');
+  const issue = validate(account);
+  get('#scenario-error').textContent = issue;
+  if (issue) return;
+  const index = presets.findIndex(preset => Object.keys(preset).every(key => key === 'name' || preset[key] === account[key]));
+  account.name = index < 0 ? 'Custom scenario' : presets[index].name;
+  apply(account, index < 0 || account.due !== dateKey(21) ? 'custom' : String(index),
+    index === 0 ? 50000 : quickInitial(account));
+  location.hash = event.submitter?.value || 'demo';
+});
+form.addEventListener('input', () => { get('#scenario-error').textContent = ''; });
+all('[data-reset]').forEach(button => button.addEventListener('click', () => apply(defaultAccount(), '0', 50000)));
+
+function openPayment(type) {
+  const scheduled = type === 'schedule';
+  const { account, payment } = state;
+  const content = make('form');
+  const heading = make('h2', scheduled ? 'Schedule a simulated payment' : 'Review simulated payment');
+  heading.id = 'dialog-title';
+  content.append(make('p', 'Payment simulation', 'kicker'), heading);
+  const facts = make('dl');
+  const items = [
+    ['Payment amount', money(payment)],
+    ['Funding account', 'Fictional checking •• 0428'],
+    ['Projected card balance', money(account.current - payment)]
+  ];
+  if (!scheduled) items.push(['Payment date', formatDate(dateKey())]);
+  items.forEach(([label, value]) => facts.append(make('dt', label), make('dd', value)));
+  content.append(facts);
+  const date = make('input');
+  if (scheduled) {
+    date.type = 'date';
+    date.required = true;
+    date.min = dateKey(1);
+    date.value = account.due > dateKey() ? account.due : date.min;
+    const label = make('label', 'Payment date');
+    label.append(date);
+    content.append(label);
+    const early = () => date.value > account.due ? 'The selected date is after the fictional due date.' : '';
+    const dateHint = make('p', early(), 'notice');
+    dateHint.setAttribute('aria-live', 'polite');
+    date.addEventListener('input', () => { dateHint.textContent = early(); });
+    content.append(dateHint);
+  }
+  if (payment < account.minimum) content.append(make('p', 'This amount is below the fictional minimum amount due.', 'notice'));
+  const actions = make('div', '', 'actions');
+  const cancel = make('button', 'Cancel');
+  cancel.type = 'button';
+  cancel.addEventListener('click', () => dialog.close());
+  const submit = make('button', scheduled ? 'Confirm schedule' : 'Confirm simulated payment', 'primary');
+  actions.append(cancel, submit);
+  content.append(actions);
+  content.addEventListener('submit', event => {
+    event.preventDefault();
+    const complete = make('h2', scheduled ? 'Simulated payment scheduled' : 'Simulated payment completed');
+    complete.id = 'dialog-title';
+    const message = make('p', money(payment) + (scheduled ? ' is scheduled for ' + formatDate(date.value) + ' in this simulation.' : ' was marked completed in this simulation.'));
+    const done = make('button', 'Done', 'primary');
+    done.addEventListener('click', () => dialog.close());
+    const doneActions = make('div', '', 'actions');
+    doneActions.append(done);
+    dialogContent.replaceChildren(make('p', 'Payment simulation', 'kicker'), complete, message,
+      make('p', 'No funds were moved. The fictional account remains available for comparison.', 'notice'), doneActions);
+    done.focus();
+  });
+  dialogContent.replaceChildren(content);
+  dialog.showModal();
+  cancel.focus();
+}
+
+const fullscreen = get('#fullscreen');
+function setViewportPresentation(active) {
+  document.body.classList.toggle('viewport-presentation', active);
+  fullscreen.textContent = active ? 'Exit expanded view' : 'Fullscreen';
+}
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !dialog.open && !document.fullscreenElement) setViewportPresentation(false);
+});
+fullscreen.addEventListener('click', async () => {
+  try {
+    if (document.body.classList.contains('viewport-presentation')) setViewportPresentation(false);
+    else if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {
+    setViewportPresentation(true);
+  }
+});
+document.addEventListener('fullscreenchange', () => {
+  fullscreen.textContent = document.fullscreenElement ? 'Exit fullscreen' : 'Fullscreen';
+});
+const navigationToggle = get('#toggle-nav');
+function setNavigation(visible) {
+  get('#site-header').hidden = !visible;
+  navigationToggle.textContent = visible ? 'Hide navigation' : 'Show navigation';
+  navigationToggle.setAttribute('aria-expanded', String(visible));
+}
+navigationToggle.addEventListener('click', () => setNavigation(get('#site-header').hidden));
+
+const pages = all('.page');
+function route(focus) {
+  const requested = location.hash.slice(1);
+  if (requested === 'main') return;
+  const page = pages.find(section => section.id === requested) || pages[0];
+  pages.forEach(section => { section.hidden = section !== page; });
+  all('.site-header nav a').forEach(link => {
+    if (link.hash === '#' + page.id) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+  if (page.id !== 'presentation') {
+    setViewportPresentation(false);
+    setNavigation(true);
+  }
+  if (focus) {
+    get('#main').focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+  render();
+}
+
+fillForm(state.account);
+route(false);
+window.addEventListener('hashchange', () => route(true));
+</script>
+</body>
+</html>

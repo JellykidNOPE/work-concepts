@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Mountain Ascent is an independent educational credit card payment concept.">
+<title>Mountain Ascent</title>
+<link rel="stylesheet" href="ascent.css">
+<script defer src="model.js"></script>
+<script defer src="ascent.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <a class="brand" href="#home"><span aria-hidden="true">▲</span> Mountain Ascent</a>
+  <nav aria-label="Main navigation"><a href="#home">Home</a><a href="#demo">Interactive Demo</a><a href="#presentation">Presentation Mode</a><a href="#scenarios">Scenario Builder</a><a href="#business">Business Case</a></nav>
+  <a class="back" href="../../">← Work Concepts</a>
+</header>
+<main id="main" tabindex="-1">
+  <section id="home" class="page">
+    <div class="hero">
+      <div class="hero-copy"><p class="kicker">Mountain Ascent / Credit card payments</p><h1>Every payment<br>moves you forward<span>.</span></h1><p>Understand what your credit card payment accomplishes before you make it. Explore how different payment amounts affect your remaining balance and potential interest charges.</p><div class="actions"><a class="button primary" href="#demo">Explore the Demo <span aria-hidden="true">↗</span></a><a class="button outline" href="#presentation">Presentation Mode</a></div></div>
+      <div class="hero-card"><div class="hero-art"><canvas id="hero-landscape" width="720" height="348" aria-hidden="true"></canvas><div class="hero-card-content"><p class="kicker">Payment preview</p><strong>$500.00</strong><span>Selected payment</span></div></div><div class="hero-metrics"><span>Estimated interest<strong>$8.63</strong></span><span>Remaining card balance<strong>$600.00</strong></span></div></div>
+    </div>
+    <div class="benefits shell">
+      <article><h2>Payment clarity</h2><p>See what your payment covers and what balance remains.</p></article>
+      <article><h2>Interest transparency</h2><p>See how the estimated interest changes as you adjust your payment.</p></article>
+      <article><h2>Financial confidence</h2><p>Compare payment amounts before reviewing a simulated payment.</p></article>
+    </div>
+  </section>
+  <section id="demo" class="page shell demo" hidden>
+    <div class="demo-copy"><p class="kicker">Interactive demo</p><h1>Find your next milestone.</h1><p>Move along the trail, choose a milestone or enter a payment amount to see what changes.</p><details><summary>How estimated interest works</summary><p class="model-note"></p></details><div class="actions"><a href="#scenarios">Change scenario</a><button class="quiet" data-reset>Reset demo</button></div></div>
+    <div id="demo-device" class="device"></div>
+  </section>
+  <section id="presentation" class="page presentation" hidden>
+    <div class="present-toolbar"><h1>Presentation Mode</h1><label>Scenario <select id="present-scenario"></select></label><div class="actions"><button id="fullscreen">Fullscreen</button><button id="toggle-nav" aria-controls="site-header" aria-expanded="true">Hide navigation</button><button data-reset>Reset demo</button></div></div>
+    <div class="present-layout">
+      <div id="present-device" class="device framed"></div>
+      <div class="present-report">
+        <p class="kicker">Payment impact</p><p class="present-selected"><output id="leader-payment">$500.00</output><span>Selected payment</span></p>
+        <dl class="leader-metrics"><div><dt>Estimated interest</dt><dd id="leader-interest" class="amber"></dd></div><div><dt>Remaining card balance</dt><dd id="leader-balance"></dd></div><div><dt>Estimated interest savings vs. minimum</dt><dd id="leader-savings" class="positive"></dd></div></dl>
+        <div class="leader-guide"><h2 id="leader-milestone"></h2><p id="leader-guidance"></p></div>
+        <div class="quick" aria-label="Quick demonstration payments"><button data-quick="minimum">Minimum Payment</button><button data-quick="partial">Partial Payment</button><button data-quick="statement">Statement Balance</button><button data-quick="current">Full Balance</button></div>
+        <details><summary>Interest assumptions</summary><p class="model-note"></p></details>
+      </div>
+    </div>
+  </section>
+  <section id="scenarios" class="page shell editorial" hidden>
+    <p class="kicker">Scenario builder</p><h1>Configure a fictional account.</h1><p>Start with a preset or enter fictional values to demonstrate a different payment decision.</p>
+    <div class="scenario-layout">
+      <div><h2>Fictional presets</h2><div id="presets" class="presets"></div></div>
+      <form id="scenario-form" class="surface">
+        <h2>Account settings</h2>
+        <div class="form-grid">
+          <label>Current balance ($)<input name="current" type="number" min="0" max="1000000" step=".01" required></label>
+          <label>Statement balance ($)<input name="statement" type="number" min="0" max="1000000" step=".01" required></label>
+          <label>Minimum payment ($)<input name="minimum" type="number" min="0" max="1000000" step=".01" required></label>
+          <label>Purchase APR (%)<input name="apr" type="number" min="0" max="100" step=".01" required></label>
+          <label>Payment due date<input name="due" type="date" required></label>
+        </div>
+        <p id="scenario-error" class="error" role="alert"></p>
+        <div class="actions"><button class="primary" value="demo">Apply &amp; explore demo</button><button value="presentation">Apply &amp; present</button></div>
+      </form>
+    </div>
+  </section>
+  <section id="business" class="page shell editorial" hidden>
+    <p class="kicker">Business case</p><h1>Make payment decisions easier to understand.</h1>
+    <div class="business-grid"><article class="surface"><h2>The problem</h2><p>Traditional credit card payment screens can ask members to interpret minimum payments, statement balances, current balances and interest with limited guidance.</p></article><article class="surface"><h2>Proposed solution</h2><p>Mountain Ascent pairs a familiar payment form with a milestone trail and immediate estimates, so members can see the consequences of a payment before reviewing it.</p></article><article class="surface"><h2>Potential benefits</h2><ul><li>Improved financial literacy and interest transparency</li><li>Greater payment confidence and less confusion about balances</li><li>Stronger digital banking engagement and support for long-term financial wellness</li></ul><p>These are proposed benefits for evaluation.</p></article><article class="surface"><h2>What to measure</h2><ul><li>Member comprehension of balance types and grace periods</li><li>Usability task completion and reported payment confidence</li><li>Volume and themes of payment-related support inquiries</li></ul></article></div>
+  </section>
+</main>
+<footer id="disclaimer">Mountain Ascent is an independent, unofficial product concept for demonstration and educational purposes. All account information is fictional. Interest estimates are illustrative. No actual financial transactions are processed.</footer>
+<dialog id="payment-dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
+<template id="member-template">
+  <div class="member">
+    <header class="member-header"><span><span class="member-logo" aria-hidden="true">▲</span> Mountain Ascent</span><span class="demo-label">Fictional account</span></header>
+    <div class="member-intro"><div><p>Credit card payment</p><h2 class="member-scenario">Everyday Spending</h2></div><div class="due"></div></div>
+    <div class="landscape">
+      <canvas width="720" height="348" aria-hidden="true"></canvas>
+      <div class="trail-input" role="slider" tabindex="0" aria-label="Mountain trail payment" aria-describedby="trail-hint"></div>
+      <button class="peak base" data-milestone="minimum"><span>Base Camp</span><small>Minimum Payment</small><b></b></button>
+      <button class="peak ridge" data-milestone="statement"><span>Ridgeline</span><small>Statement Balance</small><b></b></button>
+      <button class="peak summit" data-milestone="current"><span>Summit</span><small>Full Balance</small><b></b></button>
+    </div>
+    <p id="trail-hint" class="trail-hint">Milestones are spaced for readability. Use arrow keys on the trail or slider.</p>
+    <div class="member-main">
+      <div class="amount-row"><label class="amount-label">Payment amount <span class="amount-entry"><span aria-hidden="true">$</span><input class="payment-amount" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"></span></label><div class="estimate"><span>Estimated interest</span><strong></strong></div></div>
+      <p class="amount-error error" aria-live="polite"></p>
+      <input class="payment-range" type="range" min="0" step=".01" aria-label="Payment amount slider">
+      <dl class="member-metrics"><div><dt>Card balance left</dt><dd data-metric="remaining"></dd></div><div><dt>Statement balance left</dt><dd data-metric="statement"></dd></div><div><dt>Balance covered</dt><dd data-metric="covered"></dd></div><div><dt>More to cover statement</dt><dd data-metric="statement"></dd></div></dl>
+      <div class="member-guide"><strong class="milestone"></strong><p class="guidance"></p></div>
+      <div class="payment-actions"><button data-payment="schedule">Schedule Payment</button><button class="primary" data-payment="review">Review Payment</button></div>
+    </div>
+  </div>
+</template>
+</body>
+</html>
