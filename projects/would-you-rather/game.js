@@ -4,7 +4,7 @@ import { storageKey, loadDecks, identifyDeck, shuffle, tally, answerLimit, title
 const Phase = Object.freeze({
   HOME: 'home', DECKS: 'decks', EDITOR: 'editor', HELP: 'help',
   REVEAL: 'reveal', VOTING: 'voting', TRANSITION: 'transition',
-  RESULTS: 'results', COMPLETE: 'complete',
+  RESULTS: 'results', COMPLETE: 'complete', RECAP: 'recap',
 });
 const screen = document.querySelector('#screen');
 const shell = document.querySelector('#shell');
@@ -14,7 +14,7 @@ const saved = loadDecks();
 let customDecks = saved.decks;
 let libraryNotice = saved.alert;
 let phase = Phase.HOME;
-let selected;
+const selected = new Set();
 let session;
 let editor;
 let audio;
@@ -79,8 +79,8 @@ function home(focus = true) {
 }
 
 function deckTile(deck) {
-  const isSelected = deck.id === selected;
-  return '<label class="deck-tile ' + deck.theme + '"><input type="radio" name="deck" value="' +
+  const isSelected = selected.has(deck.id);
+  return '<label class="deck-tile ' + deck.theme + '"><input type="checkbox" name="deck" value="' +
     escape(deck.id) + '"' + (isSelected ? ' checked' : '') + '><span class="deck-face">' +
     '<strong>' + escape(deck.title) + '</strong><span class="deck-description">' + escape(deck.description) +
     '</span><span class="deck-count">' + deckQuestions(deck).length + ' questions</span></span></label>';
@@ -88,13 +88,13 @@ function deckTile(deck) {
 
 function decks() {
   session = null;
-  if (!findDeck(selected)) selected = undefined;
-  show(Phase.DECKS, banner('Choose a Question Deck') + '<p class="subtitle">Pick a ready-made deck to get started fast.</p>' +
+  for (const id of selected) if (!findDeck(id)) selected.delete(id);
+  show(Phase.DECKS, banner('Choose a Question Deck') + '<p class="subtitle">Select one or more decks. Questions from your selections are shuffled together.</p>' +
     '<div role="group" aria-label="Official decks" class="deck-grid">' + builtInDecks.map(deckTile).join('') +
     button('add', '<span aria-hidden="true">+</span> Add New Deck', 'add-tile') + '</div>' +
     '<div class="actions deck-actions">' + button('home', '← Back to Home') +
-    button('start', 'Start Game', 'gold', selected ? '' : 'disabled') +
-    button('copy', 'Duplicate Selected Deck', '', selected ? '' : 'disabled') + '</div>' +
+    button('start', 'Start Game', 'gold', selected.size ? '' : 'disabled') +
+    button('copy', 'Duplicate Selected Deck', '', selected.size === 1 ? '' : 'disabled') + '</div>' +
     '<section class="my-decks" aria-labelledby="my-title"><div class="section-head"><h2 id="my-title">My Decks</h2>' +
     button('import', 'Import JSON') + '<input type="file" id="import-file" accept=".json,application/json" hidden></div>' +
     '<p class="notice" id="library-notice" role="status">' + escape(libraryNotice) + '</p>' +
@@ -193,9 +193,21 @@ function help() {
     '<p>Credit union scenarios are hypothetical discussion prompts.</p>' + button('home', '← Back to Home') + '</div>');
 }
 
-function start(deck) {
-  selected = deck.id;
-  session = { deck, order: shuffle(deckQuestions(deck)), index: 0, completed: new Set(), skipped: new Set() };
+function start(decks) {
+  selected.clear();
+  const pairs = new Set();
+  const order = decks.flatMap(deck => {
+    selected.add(deck.id);
+    return deckQuestions(deck).filter(({ a, b }) => {
+      const pair = JSON.stringify([a, b].map(text => text.normalize('NFKC').trim().toLowerCase()
+        .replace(/\s+/g, ' ')).sort());
+      if (pairs.has(pair)) return false;
+      pairs.add(pair);
+      return true;
+    }).map(entry => ({ ...entry, deck }));
+  });
+  session = { decks, title: decks.length === 1 ? decks[0].title : 'Mixed session · ' + decks.length + ' decks',
+    order: shuffle(order), index: 0, history: [], skipped: new Set() };
   round();
 }
 
@@ -217,8 +229,8 @@ function counter(index, letter, theme) {
 
 function round() {
   Object.assign(session, { votes: [0, 0], reveals: ['hidden', 'hidden'], result: null });
-  const { a, b, context } = question();
-  show(Phase.REVEAL, '<div class="question-header">' + banner(session.deck.heading || 'Would you rather…') +
+  const { a, b, context, deck } = question();
+  show(Phase.REVEAL, '<div class="question-header">' + banner(deck.heading || 'Would you rather…') +
     '<p class="question-context">' + escape(context) + '</p></div>' +
     '<div class="choices">' + card(0, 'A', 'blue', a) + card(1, 'B', 'green', b) + '</div>' +
     '<div class="vote-area"><div class="counters">' + counter(0, 'A', 'blue') + counter(1, 'B', 'green') +
@@ -229,8 +241,9 @@ function round() {
     button('next', 'Next Question <span aria-hidden="true">▶</span>', 'gold') + '</div></div>' +
     '<details class="presenter"><summary class="button">Presenter</summary><div class="presenter-menu">' +
     button('full', fullscreenLabel()) + button('skip', 'Skip Question') +
-    button('restart', 'Restart Session') + button('home', 'Return to Home') + '</div></details></div>' +
-    '<p class="progress">' + escape(session.deck.title) + ' · Question ' + (session.index + 1) +
+    button('restart', 'Restart Session') + button('end', 'End Session') +
+    button('home', 'Return to Home') + '</div></details></div>' +
+    '<p class="progress">' + escape(deck.title) + ' · Question ' + (session.index + 1) +
     ' of ' + session.order.length + '</p>');
   fitAnswers();
 }
@@ -292,7 +305,7 @@ async function lock() {
   phase = Phase.TRANSITION;
   playSound('lock');
   session.result = tally(session.votes);
-  session.completed.add(question().id);
+  session.history.push({ question: question(), votes: [...session.votes], ...session.result });
   updateVotes();
   screen.querySelector('.presenter').open = false;
   screen.querySelector('.presenter').inert = true;
@@ -329,6 +342,7 @@ async function lock() {
   await Promise.all(animations.filter(Boolean).map(animation => animation.finished.catch(() => {})));
   if (phase !== Phase.TRANSITION) return;
   phase = Phase.RESULTS;
+  if (winner !== null) cards[winner].insertAdjacentHTML('beforeend', crown);
   screen.querySelector('.banner span').textContent = winner === null ? 'It’s a tie!' : 'The group has spoken!';
   choices.classList.add('celebrate');
   screen.querySelector('.discussion').hidden = false;
@@ -350,11 +364,44 @@ function advance(skip = false) {
 }
 
 function complete() {
-  const count = session.completed.size;
+  const count = session.history.length;
   show(Phase.COMPLETE, banner('That’s a wrap!') + '<div class="completion"><h2>' +
-    escape(session.deck.title) + '</h2><p>' + count + (count === 1 ? ' question' : ' questions') +
+    escape(session.title) + '</h2><p>' + count + (count === 1 ? ' question' : ' questions') +
     ' completed</p><div class="actions">' + button('again', 'Play Again', 'gold') +
-    button('decks', 'Choose Another Deck') + button('home', 'Return to Home') + '</div></div>');
+    button('recap', 'View Recap') + button('decks', 'Choose Another Deck') + button('home', 'Return to Home') + '</div></div>');
+}
+
+const crown = '<svg class="crown" role="img" aria-label="Winning answer" viewBox="0 0 48 36">' +
+  '<path d="M4 9l11 8L24 4l9 13 11-8-5 22H9z" fill="#ffc400" stroke="#102b4d" stroke-width="3" stroke-linejoin="round"/>' +
+  '<path d="M12 26h24" stroke="#fff1a4" stroke-width="2" stroke-linecap="round"/></svg>';
+
+function recapContent() {
+  if (!session.history.length) return '<p>No votes were locked in during this session.</p>';
+  return '<ol class="recap-list">' + session.history.map(({ question, votes, percentages, total, winner }) =>
+    '<li><h3>' + escape(question.deck.title) + '</h3>' +
+    (question.context ? '<p>' + escape(question.context) + '</p>' : '') +
+    '<div class="recap-options">' + [question.a, question.b].map((answer, index) =>
+      '<div><strong>' + escape(answer) + '</strong><span>' + votes[index] +
+      (votes[index] === 1 ? ' vote' : ' votes') + ' · ' + percentages[index] + '%' +
+      (winner === index ? ' · Winner' : '') + '</span></div>').join('') +
+    '</div><p>' + total + ' total ' + (total === 1 ? 'vote' : 'votes') +
+    (winner === null ? ' · Tie' : '') + '</p></li>').join('') + '</ol>';
+}
+
+function recap() {
+  show(Phase.RECAP, banner('Session Recap') + '<p class="subtitle">' + escape(session.title) +
+    '</p><div class="actions">' + button('save-recap', 'Download Recap', 'gold', session.history.length ? '' : 'disabled') +
+    button('again', 'Play Again') + button('decks', 'Back to Decks') + button('home', 'Return to Home') +
+    '</div><div class="recap-content">' + recapContent() + '</div>');
+}
+
+function exportRecap() {
+  const html = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
+    '<title>Would You Rather? Session Recap</title><style>body{font:1rem/1.5 system-ui,sans-serif;color:#102b4d;' +
+    'max-width:800px;margin:2rem auto;padding:0 1rem}li{padding:.6rem 0;border-bottom:1px solid #aaa}h3,p{margin:.4rem 0}' +
+    '.recap-options span{display:block} .recap-options>div{padding:.3rem 0;overflow-wrap:anywhere}li{break-inside:avoid}</style>' +
+    '<main><h1>Would You Rather? Session Recap</h1><p>' + escape(session.title) + '</p>' + recapContent() + '</main></html>';
+  download(html, 'would-you-rather-session-recap.html', 'text/html;charset=utf-8');
 }
 
 function fullscreenLabel() {
@@ -384,12 +431,17 @@ function syncFullscreen() {
 }
 
 function exportDeck(deck) {
-  const blob = new Blob([JSON.stringify({ version: 1, title: deck.title, description: deck.description,
-    questions: deck.questions.map(({ a, b, context }) => ({ a, b, context })) }, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
+  const json = JSON.stringify({ version: 1, title: deck.title, description: deck.description,
+    questions: deck.questions.map(({ a, b, context }) => ({ a, b, context })) }, null, 2);
+  const name = deck.title.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'would-you-rather-deck';
+  download(json, name + '.json', 'application/json');
+}
+
+function download(content, filename, type) {
+  const url = URL.createObjectURL(new Blob([content], { type }));
   const link = document.createElement('a');
   link.href = url;
-  link.download = (deck.title.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'would-you-rather-deck') + '.json';
+  link.download = filename;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
@@ -405,17 +457,23 @@ screen.addEventListener('click', event => {
     if (moving() || !confirm(action === 'restart' ? 'Restart this session and clear its progress?' : 'Leave this session and clear its progress?')) return;
   }
   switch (action) {
-    case 'quick': start(builtInDecks[0]); break;
-    case 'start': start(findDeck(selected)); break;
-    case 'play-custom': start(findDeck(id)); break;
+    case 'quick': start([builtInDecks[0]]); break;
+    case 'start': start([...selected].map(findDeck)); break;
+    case 'play-custom': start([findDeck(id)]); break;
     case 'again':
-    case 'restart': start(session.deck); break;
+    case 'restart': start(session.decks); break;
+    case 'end':
+      if (!moving() && (!session.votes.some(Boolean) || phase === Phase.RESULTS ||
+          confirm('End the session and discard this question’s unlocked votes?'))) recap();
+      break;
+    case 'recap': recap(); break;
+    case 'save-recap': exportRecap(); break;
     case 'home': home(); break;
     case 'decks': decks(); break;
     case 'help': help(); break;
     case 'add': openEditor(); break;
     case 'edit': openEditor(findDeck(id)); break;
-    case 'copy': openEditor(findDeck(selected), true); break;
+    case 'copy': openEditor(findDeck([...selected][0]), true); break;
     case 'cancel':
       if (!editorDirty() || confirm('Discard your unsaved deck changes?')) {
         if (editor.origin === Phase.HOME) home();
@@ -457,8 +515,10 @@ screen.addEventListener('input', event => {
 
 screen.addEventListener('change', async event => {
   if (event.target.name === 'deck') {
-    selected = event.target.value;
-    for (const action of ['start', 'copy']) screen.querySelector('[data-action="' + action + '"]').disabled = false;
+    if (event.target.checked) selected.add(event.target.value);
+    else selected.delete(event.target.value);
+    screen.querySelector('[data-action="start"]').disabled = !selected.size;
+    screen.querySelector('[data-action="copy"]').disabled = selected.size !== 1;
     return;
   }
   if (event.target.id !== 'import-file') return;
@@ -474,7 +534,8 @@ screen.addEventListener('change', async event => {
     const deck = identifyDeck(data);
     if (phase !== Phase.DECKS) return;
     storeDecks([...customDecks, deck]);
-    selected = deck.id;
+    selected.clear();
+    selected.add(deck.id);
     libraryNotice = 'Deck imported.';
     decks();
   } catch (error) {
@@ -488,7 +549,8 @@ screen.addEventListener('submit', event => {
   try {
     const deck = identifyDeck(editor.draft, editor.id);
     storeDecks(editor.id ? customDecks.map(existing => existing.id === deck.id ? deck : existing) : [...customDecks, deck]);
-    selected = deck.id;
+    selected.clear();
+    selected.add(deck.id);
     libraryNotice = 'Deck saved.';
     decks();
   } catch (error) {

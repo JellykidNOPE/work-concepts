@@ -129,7 +129,8 @@ async function check() {
       assert.fail('Control still disabled: ' + selector);
     };
     const vote = (index, side = 'plus') => click(action(side) + '[data-index="' + index + '"]');
-    const select = id => click('input[name=deck][value="' + id + '"]');
+    const select = id => run('for (const input of document.querySelectorAll("input[name=deck]")) {' +
+      ' if (input.checked !== (input.value === ' + JSON.stringify(id) + ')) input.click(); }');
     const cancelDialog = async (action, accept) => {
       const clicking = act(action);
       for (let attempt = 0; attempt < 40 && !dialog; attempt++) await wait(25);
@@ -185,9 +186,11 @@ async function check() {
     assert.equal(await read('h1'), 'The group has spoken!');
     assert.equal(await read('.winner p'), retained);
     assert.match(await read('.winner .result-metric'), /3 votes.*60%/);
+    assert.equal(await run('document.querySelectorAll(".winner .crown").length'), 1);
     assert.match(await read('.runner-up .result-metric'), /2 votes.*40%/);
     await vote(0);
     assert.deepEqual(await counts(), [3, 2]);
+    if (process.env.WYR_SCREENSHOTS) await wait(650);
     await screenshot('05-winner');
     await key('Enter');
     assert.deepEqual(await counts(), [0, 0]);
@@ -206,6 +209,7 @@ async function check() {
     await act('lock');
     await checkPage('.discussion');
     assert.equal(await read('h1'), 'It’s a tie!');
+    assert.equal(await run('document.querySelectorAll(".crown").length'), 0);
     assert.equal(await run('Array.from(document.querySelectorAll(".result-metric")).every(node => node.textContent.includes("50%"))'), true);
     await screenshot('06-tie');
     await cancelDialog('restart', false);
@@ -221,6 +225,44 @@ async function check() {
     await cancelDialog('decks', false);
     assert.match(await read('.progress'), /Question 2 of 10/);
     await cancelDialog('decks', true);
+    await select('leadership');
+    await click('input[name=deck][value="lightning"]');
+    assert.equal(await run('document.querySelectorAll("input[name=deck]:checked").length'), 2);
+    assert.ok(await disabled(action('copy')));
+    await act('start');
+    const mixedHeadings = new Set();
+    for (let index = 0; index < 20; index++) {
+      mixedHeadings.add(await read('h1'));
+      assert.match(await read('.progress'), /of 20/);
+      if (index === 0 || index === 1) {
+        await reveal(0, true);
+        await vote(index);
+        await act('lock');
+        await checkPage('.discussion');
+        if (index === 0) await act('next');
+        else {
+          await run('document.querySelector(".presenter").open = true');
+          await checkPage(action('end'));
+          await act('end');
+        }
+      } else await act('skip');
+      if (index === 1) {
+        assert.equal(await read('h1'), 'Session Recap');
+        assert.equal(await run('document.querySelectorAll(".recap-list li").length'), 2);
+        assert.match(await read('.recap-list'), /1 vote · 100% · Winner/);
+        await screenshot('11-recap');
+        await cdp('Page.setDownloadBehavior', { behavior: 'deny' });
+        await run('window.recapFile = null; const capture = URL.createObjectURL; URL.createObjectURL = file => { void file.text().then(text => window.recapFile = text); return capture(file); };');
+        await act('save-recap');
+        await wait(40);
+        assert.match(await run('window.recapFile'), /Would You Rather\? Session Recap/);
+        await act('again');
+        await act('skip');
+        await act('skip');
+      }
+    }
+    assert.equal(mixedHeadings.size, 2);
+    await act('decks');
     await select('lightning');
     await act('start');
     const seen = new Set();

@@ -204,6 +204,16 @@ h1, h2, p { margin: 0; }
 .runner-up .answer { position: relative; height: auto; min-height: inherit; flex-direction: row; gap: 13px; padding-block: 10px; }
 .runner-up .answer p { max-width: 65ch; font-size: clamp(.95rem, 2.15vw, 1.65rem); }
 .result-metric { flex: none; white-space: nowrap; background: #06182fbd; padding: 4px 12px; border: 1px solid #ffffff92; border-radius: 999px; font-weight: 850; font-size: clamp(.9rem, 2vw, 1.32rem); }
+.crown { position: absolute; z-index: 1; right: clamp(10px, 2.5vw, 32px); top: -14px; width: clamp(33px, 4.1vw, 59px); filter: drop-shadow(0 2px 1px #102b4d65); }
+.recap-content { margin: 20px auto 0; max-width: 880px; text-align: left; }
+.recap-list { margin: 0; padding-left: 28px; }
+.recap-list li { margin-bottom: 12px; padding: 12px 15px; background: #fff8eb; border: 2px solid var(--ink); border-radius: 15px; }
+.recap-list h3 { margin: 0 0 6px; }
+.recap-list p { margin: 4px 0; font-weight: 750; }
+.recap-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 8px; margin: 8px 0; }
+.recap-options > div { padding: 8px 10px; background: #e8f4ff; border-left: 4px solid #0865c1; border-radius: 6px; overflow-wrap: anywhere; }
+.recap-options > div + div { background: #eaf6e9; border-color: #168139; }
+.recap-options span { display: block; margin-top: 4px; }
 .discussion { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 20px; font-weight: 900; font-style: italic; }
 .celebrate .winner::after, .celebrate.tie-layout .choice::after {
   content: ""; position: absolute; inset: -5px; pointer-events: none;
