@@ -101,57 +101,110 @@ function drawLandscape(canvas) {
   context.fillRect(0, 311, 720, 37);
 }
 
-function trailPoint(position) {
-  const index = routePoints.findIndex(([stop]) => stop >= position);
-  if (index <= 0) return routePoints[0].slice(1);
-  const [start, x1, y1] = routePoints[index - 1];
-  const [end, x2, y2] = routePoints[index];
-  const ratio = (position - start) / (end - start);
-  return [x1 + ratio * (x2 - x1), y1 + ratio * (y2 - y1)];
+// Shared tangents keep the curves smooth at the existing waypoints. Limit each
+// component to the direction of its neighbors so turns stay inside the artwork.
+const trailTangents = routePoints.map(([stop, x, y], index) => {
+  const before = routePoints[index - 1] || routePoints[index];
+  const after = routePoints[index + 1] || routePoints[index];
+  return [x, y].map((coordinate, axis) => {
+    const incoming = (coordinate - before[axis + 1]) / (stop - before[0]);
+    const outgoing = (after[axis + 1] - coordinate) / (after[0] - stop);
+    if (index === 0) return outgoing;
+    if (index === routePoints.length - 1) return incoming;
+    return incoming * outgoing > 0 ? 2 * incoming * outgoing / (incoming + outgoing) : 0;
+  });
+});
+
+const trailSegments = routePoints.slice(1).map(([end, x, y], index) => {
+  const [start, startX, startY] = routePoints[index];
+  const scale = (end - start) / 3;
+  const [dx1, dy1] = trailTangents[index];
+  const [dx2, dy2] = trailTangents[index + 1];
+  return {
+    start, end,
+    points: [[startX, startY], [startX + dx1 * scale, startY + dy1 * scale],
+      [x - dx2 * scale, y - dy2 * scale], [x, y]]
+  };
+});
+
+// Split a cubic at t. The first half's endpoint is also the marker position.
+function trailPrefix([first, second, third, fourth], t) {
+  const mix = ([x1, y1], [x2, y2]) => [x1 + (x2 - x1) * t, y1 + (y2 - y1) * t];
+  const a = mix(first, second);
+  const b = mix(second, third);
+  const c = mix(third, fourth);
+  const d = mix(a, b);
+  return [a, d, mix(d, mix(b, c))];
 }
+
+function trailPoint(position) {
+  const segment = trailSegments.find(({ end }) => position <= end);
+  return trailPrefix(segment.points, (position - segment.start) / (segment.end - segment.start))[2];
+}
+
+function trailPath(position) {
+  const path = new Path2D();
+  path.moveTo(...trailSegments[0].points[0]);
+  for (const { start, end, points } of trailSegments) {
+    if (position <= start) break;
+    const controls = position >= end ? points.slice(1) : trailPrefix(points, (position - start) / (end - start));
+    path.bezierCurveTo(...controls.flat());
+  }
+  return path;
+}
+
+const fullTrail = trailPath(1);
+const pointerSamples = trailSegments.flatMap(({ start, end }) => Array.from({ length: 12 }, (_, index) => {
+  const position = start + (end - start) * index / 12;
+  return { position, point: trailPoint(position) };
+}));
+pointerSamples.push({ position: 1, point: trailPoint(1) });
 
 function positionFromPointer(event, element) {
   const { left, top, width, height } = element.getBoundingClientRect();
-  const x = (event.clientX - left) / width * 720;
-  const y = (event.clientY - top) / height * 348;
-  let nearest = Infinity;
-  let position = 0;
-  for (let index = 1; index < routePoints.length; index++) {
-    const [start, x1, y1] = routePoints[index - 1];
-    const [end, x2, y2] = routePoints[index];
-    const dx = x2 - x1;
-    const dy = y2 - y1;
-    const ratio = Math.max(0, Math.min(1, ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy)));
-    const distance = (x - x1 - dx * ratio) ** 2 + (y - y1 - dy * ratio) ** 2;
-    if (distance < nearest) {
-      nearest = distance;
-      position = start + (end - start) * ratio;
-    }
+  const scaled = ([x, y]) => [x * width / 720, y * height / 348];
+  const x = event.clientX - left;
+  const y = event.clientY - top;
+  const distanceAt = point => {
+    const [px, py] = scaled(point);
+    return (x - px) ** 2 + (y - py) ** 2;
+  };
+  let nearest = 0;
+  let distance = Infinity;
+  pointerSamples.forEach(({ point }, index) => {
+    const candidate = distanceAt(point);
+    if (candidate >= distance) return;
+    nearest = index;
+    distance = candidate;
+  });
+  let low = pointerSamples[Math.max(0, nearest - 1)].position;
+  let high = pointerSamples[Math.min(pointerSamples.length - 1, nearest + 1)].position;
+  for (let iteration = 0; iteration < 16; iteration++) {
+    const left = (2 * low + high) / 3;
+    const right = (low + 2 * high) / 3;
+    if (distanceAt(trailPoint(left)) < distanceAt(trailPoint(right))) high = right;
+    else low = left;
   }
-  return position;
+  const position = (low + high) / 2;
+  // Keep both endpoints reachable when the pointer moves beyond the trail.
+  return distanceAt(trailPoint(position)) < distance ? position : pointerSamples[nearest].position;
 }
 
 function paintTrail(context, landscape, position) {
   context.drawImage(landscape, 0, 0);
-  const strokeTrail = (end, color, width) => {
-    context.beginPath();
-    context.moveTo(...routePoints[0].slice(1));
-    routePoints.slice(1).forEach(([stop, x, y]) => {
-      if (stop < end) context.lineTo(x, y);
-    });
-    context.lineTo(...trailPoint(end));
+  const strokeTrail = (path, color, width) => {
     context.strokeStyle = color;
     context.lineWidth = width;
     context.lineCap = 'round';
     context.lineJoin = 'round';
-    context.stroke();
+    context.stroke(path);
   };
-  strokeTrail(1, '#091f3555', 12);
-  strokeTrail(1, '#d4e7f3', 7);
+  strokeTrail(fullTrail, '#091f3555', 12);
+  strokeTrail(fullTrail, '#d4e7f3', 7);
   context.save();
   context.shadowBlur = 11;
   context.shadowColor = '#ff4b7e';
-  strokeTrail(position, '#ff658c', 9);
+  strokeTrail(trailPath(position), '#ff658c', 9);
   context.restore();
   [.15, .64, 1, position].forEach((stop, index) => {
     const marker = index === 3;
@@ -183,14 +236,14 @@ function createLandscapeContext(canvas) {
 const preview = createLandscapeContext(get('#hero-landscape'));
 paintTrail(preview.context, preview.landscape, toTrail(state.account, state.payment));
 
-function setPayment(amount, editing) {
+function setPayment(amount, { editing, animate = false } = {}) {
   state.payment = Math.max(0, Math.min(state.account.current, amount));
-  render(editing);
+  render(editing, animate);
 }
 
+const dateFormatter = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 function formatDate(value) {
-  return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
-    .format(new Date(value + 'T12:00:00'));
+  return dateFormatter.format(new Date(value + 'T12:00:00'));
 }
 
 function mountMember(container) {
@@ -222,9 +275,45 @@ function mountMember(container) {
   const scenario = find('.member-scenario');
   const due = find('.due');
   const { context, landscape } = createLandscapeContext(canvas);
-  let shown = toTrail(state.account, state.payment);
-  let frame = 0;
+  let shown = null;
+  let target = null;
+  let transition = null;
+  let frame = null;
   let activePointer = null;
+
+  function drawFrame(now) {
+    frame = null;
+    let position = target;
+    if (transition) {
+      const fraction = Math.max(0, Math.min(1, (now - transition.startTime) / 210));
+      if (fraction < 1) {
+        const eased = 1 - (1 - fraction) ** 3;
+        position = transition.from + (target - transition.from) * eased;
+        frame = requestAnimationFrame(drawFrame);
+      } else {
+        transition = null;
+      }
+    }
+    if (position !== shown) {
+      shown = position;
+      paintTrail(context, landscape, position);
+    }
+  }
+
+  function updateTrail(position, animate) {
+    if (container.closest('[hidden]')) {
+      if (frame !== null) cancelAnimationFrame(frame);
+      frame = transition = shown = null;
+      return;
+    }
+    if (animate && !reducedMotion.matches && shown !== null && shown !== position) {
+      if (!transition || target !== position) transition = { from: shown, startTime: performance.now() };
+    } else {
+      transition = null;
+    }
+    target = position;
+    if (frame === null && shown !== target) frame = requestAnimationFrame(drawFrame);
+  }
 
   const move = event => setPayment(fromTrail(state.account, positionFromPointer(event, find('.landscape'))));
   trail.addEventListener('pointerdown', event => {
@@ -267,15 +356,15 @@ function mountMember(container) {
       actions.forEach(button => { button.disabled = true; });
       return;
     }
-    setPayment(cents, amount);
+    setPayment(cents, { editing: amount });
   });
   amount.addEventListener('blur', () => {
     if (!amount.hasAttribute('aria-invalid')) amount.value = (state.payment / 100).toFixed(2);
   });
-  peaks.forEach(button => button.addEventListener('click', () => setPayment(state.account[button.dataset.milestone])));
+  peaks.forEach(button => button.addEventListener('click', () => setPayment(state.account[button.dataset.milestone], { animate: true })));
   actions.forEach(button => button.addEventListener('click', () => openPayment(button.dataset.payment)));
 
-  return (result, title, message, editing) => {
+  return (result, title, message, editing, animate) => {
     const { account, payment } = state;
     scenario.textContent = account.name;
     due.textContent = 'Due ' + formatDate(account.due);
@@ -307,22 +396,7 @@ function mountMember(container) {
     if (milestone.textContent !== title) milestone.textContent = title;
     memberGuide.classList.toggle('achieved', achieved);
     explanation.textContent = message;
-    cancelAnimationFrame(frame);
-    const target = toTrail(account, payment);
-    if (reducedMotion.matches || container.closest('[hidden]') || activePointer !== null) {
-      shown = target;
-      paintTrail(context, landscape, shown);
-      return;
-    }
-    const start = shown;
-    const time = performance.now();
-    function animate(now) {
-      const progress = Math.min(1, (now - time) / 210);
-      shown = start + (target - start) * (1 - (1 - progress) ** 3);
-      paintTrail(context, landscape, shown);
-      if (progress < 1) frame = requestAnimationFrame(animate);
-    }
-    frame = requestAnimationFrame(animate);
+    updateTrail(toTrail(account, payment), animate);
   };
 }
 
@@ -331,13 +405,13 @@ const quickButtons = all('[data-quick]');
 const quickAmount = key => key === 'partial'
   ? Math.round((state.account.minimum + state.account.statement) / 2)
   : state.account[key];
-quickButtons.forEach(button => button.addEventListener('click', () => setPayment(quickAmount(button.dataset.quick))));
+quickButtons.forEach(button => button.addEventListener('click', () => setPayment(quickAmount(button.dataset.quick), { animate: true })));
 
-function render(editing) {
+function render(editing, animate = false) {
   const { account, payment } = state;
   const result = impact(account, payment);
   const [title, message] = guidance(account, payment, result.statement);
-  members.forEach(update => update(result, title, message, editing));
+  members.forEach(update => update(result, title, message, editing, animate));
   get('#leader-payment').textContent = money(payment);
   get('#leader-interest').textContent = money(result.estimate);
   get('#leader-balance').textContent = money(result.remaining);
@@ -347,6 +421,8 @@ function render(editing) {
   quickButtons.forEach(button => button.setAttribute('aria-pressed', String(payment === quickAmount(button.dataset.quick))));
   scenarioSelector.value = state.preset;
 }
+
+reducedMotion.addEventListener('change', () => render());
 
 function fillForm(account) {
   ['current', 'statement', 'minimum', 'apr'].forEach(field => {
@@ -360,7 +436,7 @@ function apply(account, preset, initialPayment) {
   state.account = account;
   state.preset = preset;
   fillForm(account);
-  setPayment(initialPayment);
+  setPayment(initialPayment, { animate: true });
 }
 
 const make = (tag, text, className) => {

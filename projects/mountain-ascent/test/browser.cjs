@@ -105,6 +105,145 @@ async function check() {
     await fill('#demo .payment-amount', '525.12');
     assert.equal(await run('document.querySelector("#demo .payment-range").value'), '525.12');
     assert.equal(await run('document.querySelector("#demo .estimate strong").textContent'), '$8.19');
+    // Observe actual canvas endpoints and the app's pending animation frames.
+    await run(`(() => {
+      const endpoint = new WeakMap();
+      const contexts = new WeakMap();
+      const frames = [];
+      const pending = new Set();
+      const nativeFrame = requestAnimationFrame.bind(window);
+      const nativeCancel = cancelAnimationFrame.bind(window);
+      for (const [method, offset] of [['moveTo', 0], ['bezierCurveTo', 4]]) {
+        const original = Path2D.prototype[method];
+        Path2D.prototype[method] = function (...args) {
+          endpoint.set(this, args.slice(offset, offset + 2));
+          return original.apply(this, args);
+        };
+      }
+      const stroke = CanvasRenderingContext2D.prototype.stroke;
+      CanvasRenderingContext2D.prototype.stroke = function (path) {
+        if (this.strokeStyle === '#ff658c') contexts.set(this, endpoint.get(path));
+        return stroke.apply(this, arguments);
+      };
+      const arc = CanvasRenderingContext2D.prototype.arc;
+      CanvasRenderingContext2D.prototype.arc = function (x, y, radius) {
+        if (radius === 15) frames.push({ device: this.canvas.closest('.device')?.id, marker: [x, y], end: contexts.get(this) });
+        return arc.apply(this, arguments);
+      };
+      window.requestAnimationFrame = callback => {
+        const id = nativeFrame(now => {
+          pending.delete(id);
+          callback(now);
+        });
+        pending.add(id);
+        return id;
+      };
+      window.cancelAnimationFrame = id => {
+        pending.delete(id);
+        nativeCancel(id);
+      };
+      window.trailProbe = { frames, pending, tick: () => new Promise(resolve => nativeFrame(() => resolve())) };
+    })()`);
+    const tick = () => run('trailProbe.tick()');
+    const readFrames = () => run('trailProbe.frames.splice(0)');
+    const expectIdle = async () => {
+      assert.equal(await run('trailProbe.pending.size'), 0);
+      await tick();
+      assert.deepEqual(await readFrames(), []);
+    };
+    const expectedPoint = (payment, account = 'state.account') =>
+      run(`trailPoint(toTrail(${account}, ${Math.round(payment * 100)}))`);
+    const checkFrame = (frame, device, point) => {
+      assert.equal(frame.device, device);
+      for (let axis = 0; axis < 2; axis++) {
+        assert.ok(Math.abs(frame.marker[axis] - point[axis]) < 1e-8);
+        assert.ok(Math.abs(frame.marker[axis] - frame.end[axis]) < 1e-8, 'The illuminated trail shares the marker endpoint');
+      }
+    };
+    await tick();
+    await readFrames();
+    const demoRange = '#demo .payment-range';
+    const setRange = (selector, amounts) => run(`(() => {
+      const slider = document.querySelector(${JSON.stringify(selector)});
+      for (const amount of ${JSON.stringify(amounts)}) {
+        slider.value = amount;
+        slider.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      return trailProbe.pending.size;
+    })()`);
+    const waypoints = await run(`(() => {
+      const epsilon = 1e-6;
+      return routePoints.slice(1, -1).map(([position]) => {
+        const before = trailPoint(position - epsilon);
+        const at = trailPoint(position);
+        const after = trailPoint(position + epsilon);
+        return at.map((coordinate, axis) =>
+          Math.abs((coordinate - before[axis]) / epsilon - (after[axis] - coordinate) / epsilon));
+      });
+    })()`);
+    assert.ok(waypoints.flat().every(difference => difference < .05), 'The curve has continuous tangents at the bends');
+    for (const [payment, point] of [[35, [133, 278]], [1000, [461, 162]], [1100, [632, 94]]]) {
+      assert.deepEqual(await expectedPoint(payment), point);
+    }
+
+    // Stepped slow movement covers both sides of every milestone, with no snapping.
+    for (const amount of [0, 15, 34.99, 35, 35.01, 250, 500, 999.99, 1000, 1000.01, 1050, 1099.99, 1100]) {
+      assert.equal(await setRange(demoRange, [amount]), 1);
+      await tick();
+      const frames = await readFrames();
+      assert.equal(frames.length, 1);
+      checkFrame(frames[0], 'demo-device', await expectedPoint(amount));
+      await expectIdle();
+    }
+    for (const amounts of [[1100, 800, 360, 0], [0, 100, 330, 800, 1100], [200, 940, 422, 1000, 214, 742.37]]) {
+      assert.equal(await setRange(demoRange, amounts), 1);
+      await tick();
+      const frames = await readFrames();
+      assert.equal(frames.length, 1);
+      checkFrame(frames[0], 'demo-device', await expectedPoint(amounts.at(-1)));
+      await expectIdle();
+    }
+    await fill('#demo .payment-amount', '525.12');
+    await tick();
+    const typed = await readFrames();
+    assert.equal(typed.length, 1);
+    checkFrame(typed[0], 'demo-device', await expectedPoint(525.12));
+    await expectIdle();
+
+    const checkTransition = async (selector, device, start, destination) => {
+      const begin = await expectedPoint(start);
+      const end = await expectedPoint(destination);
+      await readFrames();
+      await click(selector);
+      await wait(330);
+      const frames = await readFrames();
+      assert.ok(frames.length >= 2, 'A discrete action produces intermediate frames');
+      let previous = begin[0];
+      const direction = Math.sign(end[0] - previous);
+      for (const frame of frames) {
+        checkFrame(frame, device, frame.end);
+        assert.ok((frame.marker[0] - previous) * direction >= -1e-8);
+        assert.ok((end[0] - frame.marker[0]) * direction >= -1e-8);
+        previous = frame.marker[0];
+      }
+      checkFrame(frames.at(-1), device, end);
+      await expectIdle();
+    };
+    await checkTransition('#demo .base', 'demo-device', 525.12, 35);
+    await checkTransition('#demo .ridge', 'demo-device', 35, 1000);
+    await checkTransition('#demo .summit', 'demo-device', 1000, 1100);
+
+    // Interrupt an active transition without inheriting its easing or target.
+    await click('#demo .base');
+    await tick();
+    await readFrames();
+    await setRange(demoRange, [700.21]);
+    await tick();
+    const interrupted = await readFrames();
+    assert.ok(interrupted.length >= 1);
+    checkFrame(interrupted.at(-1), 'demo-device', await expectedPoint(700.21));
+    await expectIdle();
+
     const keyboard = async (selector, key) => {
       await run('document.querySelector(' + JSON.stringify(selector) + ').focus()');
       await cdp('Input.dispatchKeyEvent', { type: 'rawKeyDown', key, code: key });
@@ -116,11 +255,33 @@ async function check() {
     assert.equal(await readPayment(), '1100.00');
     const bounds = () => run('JSON.stringify(document.querySelector("#demo .landscape").getBoundingClientRect())').then(JSON.parse);
     const point = (bounds, x, y) => ({ x: bounds.left + bounds.width * x / 720, y: bounds.top + bounds.height * y / 348 });
+    let rect;
+    const mouse = (type, coords, buttons) => cdp('Input.dispatchMouseEvent',
+      { type, ...coords, button: 'left', buttons, clickCount: 1 });
+    const sliderPoint = async fraction => {
+      const box = JSON.parse(await run('JSON.stringify(document.querySelector("#demo .payment-range").getBoundingClientRect())'));
+      return { x: box.left + box.width * fraction, y: box.top + box.height / 2 };
+    };
+    const revealSlider = async () => {
+      await run('document.querySelector("#demo .payment-range").scrollIntoView({block:"center"})');
+      await wait(80);
+      await readFrames();
+    };
+    await revealSlider();
+    await mouse('mousePressed', await sliderPoint(.97), 1);
+    await wait(70);
+    await mouse('mouseMoved', await sliderPoint(.84), 1);
+    await wait(70);
+    await mouse('mouseReleased', await sliderPoint(.84), 0);
+    await tick();
+    const mouseAmount = Number(await readPayment());
+    assert.ok(mouseAmount > 800 && mouseAmount < 1100, String(mouseAmount));
+    checkFrame((await readFrames()).at(-1), 'demo-device', await expectedPoint(mouseAmount));
+    await expectIdle();
+
     await run('document.querySelector("#demo .landscape").scrollIntoView({block:"center"})');
     await wait(100);
-    let rect = await bounds();
-    const mouse = (type, coords, buttons) => cdp('Input.dispatchMouseEvent',
-      { type, ...coords, button: type === 'mouseMoved' ? 'none' : 'left', buttons, clickCount: 1 });
+    rect = await bounds();
     await mouse('mousePressed', point(rect, 133, 278), 1);
     await mouse('mouseMoved', point(rect, 638, 102), 1);
     await mouse('mouseReleased', point(rect, 638, 102), 0);
@@ -150,6 +311,26 @@ async function check() {
     await click('[data-quick=statement]');
     assert.equal(await run('document.querySelector("#leader-interest").textContent'), '$0.00');
     assert.equal(await run('document.querySelector("#present-device .payment-amount").value'), '5000.00');
+    await tick();
+    await readFrames();
+    await setRange('#presentation .payment-range', [500, 1400, 725.37]);
+    await tick();
+    const presentationFrames = await readFrames();
+    checkFrame(presentationFrames.at(-1), 'present-device', await expectedPoint(725.37));
+    assert.equal(await run('document.querySelector("#leader-payment").textContent'), '$725.37');
+    assert.equal(await run('document.querySelector("#leader-interest").textContent'), await run('document.querySelector("#presentation .estimate strong").textContent'));
+    await expectIdle();
+    await checkTransition('[data-quick=current]', 'present-device', 725.37, 5250);
+    await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    await tick();
+    await readFrames();
+    await click('[data-quick=minimum]');
+    await tick();
+    const reduced = await readFrames();
+    assert.equal(reduced.length, 1);
+    checkFrame(reduced[0], 'present-device', await expectedPoint(125));
+    await expectIdle();
+    await cdp('Emulation.setEmulatedMedia', { features: [] });
     await click('#presentation [data-reset]');
     assert.equal(await run('document.querySelector("#leader-payment").textContent'), '$500.00');
     await click('#toggle-nav');
@@ -189,6 +370,22 @@ async function check() {
     await wait(80);
     await touch('touchEnd');
     assert.ok(Number(await readPayment()) > 800 && Number(await readPayment()) < 1000, JSON.stringify({ payment: await readPayment(), rect, errors }));
+    await tick();
+    const touchTrailAmount = Number(await readPayment());
+    checkFrame((await readFrames()).at(-1), 'demo-device', await expectedPoint(touchTrailAmount));
+    await expectIdle();
+    await revealSlider();
+    await touch('touchStart', await sliderPoint(touchTrailAmount / 1100));
+    await wait(60);
+    await touch('touchMove', await sliderPoint(.33));
+    await wait(60);
+    await touch('touchEnd');
+    await tick();
+    const touchAmount = Number(await readPayment());
+    assert.ok(touchAmount > 250 && touchAmount < 550, 'The native slider tracks a reverse touch drag');
+    checkFrame((await readFrames()).at(-1), 'demo-device', await expectedPoint(touchAmount));
+    await expectIdle();
+
     // Milestone labels must stay inside the artwork and clear the marker dots.
     for (const width of [390, 320, 768, 1920]) {
       await viewport(width, 900, width < 400);
