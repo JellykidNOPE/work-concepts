@@ -6,11 +6,14 @@ Work Concepts is a portfolio for professional product concepts, training and dev
 
 [Mountain Ascent](projects/mountain-ascent/) is an independent digital banking proof of concept. It shows how a fictional credit card payment changes the amount owed and estimated purchase interest. It includes a member demo, leadership presentation, scenario builder and business case.
 
+[Would You Rather?](projects/would-you-rather/) is a presenter-led training and team-building game. It includes seven official decks and a local deck editor with JSON import and export.
+
 ## Repository structure
 
 - `index.html` is the portfolio homepage.
 - `assets/` holds the portfolio stylesheet and may hold assets shared by future projects.
 - `projects/mountain-ascent/` contains the complete project, its tests and the downloadable offline HTML.
+- `projects/would-you-rather/` contains the game, official question library and browser tests.
 - `.nojekyll` lets GitHub Pages serve the static files directly.
 
 Add future projects under `projects/<project-name>/` and link them from the appropriate portfolio category. Keep project-specific code and assets within the project directory.

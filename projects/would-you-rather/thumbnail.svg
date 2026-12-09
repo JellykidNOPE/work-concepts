@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <defs>
+    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#fff" opacity=".24"/></pattern>
+    <g id="card"><rect width="150" height="190" rx="24" fill="currentColor" stroke="#0c2342" stroke-width="7"/><rect x="7" y="7" width="136" height="176" rx="18" fill="url(#dots)" stroke="white" stroke-width="3"/><text x="75" y="132" fill="white" font-size="110" text-anchor="middle">?</text></g>
+  </defs>
+  <path fill="#f8e8cd" d="M0 0h640v360H0z"/>
+  <path fill="#e3c59a" opacity=".6" d="M320 170 0 24V0h77zm0 0L167 0h63zm0 0L310 0h55zm0 0L444 0h68zm0 0L589 0h51v35zm0 0L640 89v62zm0 0 320 45v65zm0 0 263 190h-67zm0 0 112 190h-62zm0 0-41 190h-58zm0 0L137 360H69zm0 0L0 309v-70zm0 0L0 176v-62z"/>
+  <g font-family="Trebuchet MS, Arial, sans-serif" font-weight="900">
+    <use href="#card" x="74" y="84" color="#0865c1" transform="rotate(-16 149 179)"/>
+    <use href="#card" x="416" y="84" color="#168139" transform="rotate(15 491 179)"/>
+    <g transform="rotate(-5 320 180)">
+      <path fill="#ffc400" d="M159 117h338l-22 138H143z"/>
+      <path fill="#102b4d" d="M233 92h235l-15 57H219zM164 145h345l-20 94H140z"/>
+      <g fill="white" text-anchor="middle" font-style="italic">
+        <text x="341" y="133" font-size="39">Would You</text>
+        <text x="322" y="214" font-size="73">Rather?</text>
+      </g>
+    </g>
+  </g>
+  <path fill="#0865c1" stroke="#fff" stroke-width="4" d="M-5 312 116 365H-5z"/>
+  <path fill="#168139" stroke="#fff" stroke-width="4" d="m645 312-121 53h121z"/>
+</svg>
