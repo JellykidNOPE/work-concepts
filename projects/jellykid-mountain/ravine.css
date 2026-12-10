@@ -1,0 +1,31 @@
+.ravine-world{position:relative;isolation:isolate;width:100%;height:100%;min-height:400px;overflow:hidden;background:#b8e4f5;border-radius:inherit}
+.ravine-art{display:block;width:100%;height:100%;min-height:inherit;overflow:hidden}
+.ravine-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.ravine-hero-position{transform:translateX(0);transform-box:view-box;transform-origin:232px 454px}
+.ravine-thought,.ravine-celebration,.ravine-ladder-position,.ravine-bridge,.ravine-kit{opacity:0}
+.ravine-bridge-reveal{width:0}
+.ravine-bridge-ropes{opacity:0}
+.ravine-world[data-outcome="failure"] .ravine-ladder-position,.ravine-world[data-outcome="failure-playing"] .ravine-ladder-position{opacity:1}
+.ravine-world[data-reaction="confused"] .ravine-thought{opacity:1}
+.ravine-world[data-outcome="success"] .ravine-hero-position{transform:translateX(600px)}
+.ravine-world[data-outcome="success"] .ravine-bridge,.ravine-world[data-outcome="success"] .ravine-bridge-ropes{opacity:1}
+.ravine-world[data-outcome="success"] .ravine-bridge-reveal{width:520px}
+.ravine-world[data-reaction="confident"] .ravine-celebration{opacity:1}
+.ravine-playing-success .ravine-kit{animation:ravine-kit var(--ravine-duration,1850ms) both}
+.ravine-playing-success .ravine-bridge{opacity:1}
+.ravine-playing-success .ravine-bridge-reveal{animation:ravine-build var(--ravine-duration,1850ms) ease-out both}
+.ravine-playing-success .ravine-bridge-ropes{animation:ravine-secure var(--ravine-duration,1850ms) both}
+.ravine-playing-success .ravine-hero-position{animation:ravine-cross var(--ravine-duration,1850ms) ease-in-out both}
+.ravine-playing-success .ravine-hero-bob{animation:ravine-walk var(--ravine-duration,1850ms) linear both}
+.ravine-playing-failure .ravine-ladder{transform-box:view-box;transform-origin:312px 455px;animation:ravine-short-ladder var(--ravine-duration,1250ms) ease-out both}
+.ravine-playing-failure .ravine-hero-bob{transform-box:view-box;transform-origin:232px 454px;animation:ravine-ponder var(--ravine-duration,1250ms) both}
+@keyframes ravine-kit{0%,35%{opacity:1}49%,100%{opacity:0}}
+@keyframes ravine-build{0%,5%{width:0}38%,100%{width:520px}}
+@keyframes ravine-secure{0%,34%{opacity:0}43%,100%{opacity:1}}
+@keyframes ravine-cross{0%,44%{transform:translateX(0)}94%,100%{transform:translateX(600px)}}
+@keyframes ravine-walk{0%,44%,100%{transform:translateY(0)}50%,62%,74%,86%{transform:translateY(-5px)}56%,68%,80%,94%{transform:translateY(0)}}
+@keyframes ravine-short-ladder{0%{transform:translate(-18px,-4px) rotate(-36deg);opacity:0}10%{opacity:1}54%,100%{transform:translate(0,0) rotate(0);opacity:1}}
+@keyframes ravine-ponder{0%,48%,100%{transform:rotate(0)}64%,86%{transform:rotate(-2deg)}}
+.ravine-reduced *{animation-duration:.001ms!important;animation-delay:0ms!important}
+@media(prefers-reduced-motion:reduce){.ravine-world *{animation-duration:.001ms!important;animation-delay:0ms!important}}
+@media(max-width:850px){.ravine-world{min-height:350px;aspect-ratio:1.4;height:auto}.ravine-art{position:absolute;inset:0;min-height:0}}

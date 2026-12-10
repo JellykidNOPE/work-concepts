@@ -1,0 +1,12 @@
+Built-in Imagegen reaction adaptations
+Edit target/reference for both: jellykid-explorer.png (the existing branded explorer)
+transparent_background: true
+
+Shared prompt (prepended verbatim to each pose):
+Use case: identity-preserve. Edit target: supplied canonical full-body Jellykid explorer. Preserve the same recognizable adult tan-skinned man, dark brown full beard and moustache, navy beanie and headphones, sage jacket over light blue JELLY KID shirt, tan cargo trousers, brown hiking boots, rust-orange backpack and straps, same outlined polished 2D cartoon style. Same full-body proportions and approximately same three-quarter orientation facing right. Complete head, hands, backpack and both boots visible with margins. Isolated on genuinely transparent alpha background, no scene, ground, vignette, glow, question marks, labels, extra characters or props. Change only the pose and expression as specified.
+
+jellykid-ready.png — appended pose text:
+ Pose: READY. Friendly neutral attentive closed-mouth small smile, relaxed brows, both hands resting naturally on backpack straps. Standing safely with feet planted. No thumbs-up, no raised hand, no celebration.
+
+jellykid-confused.png — appended pose text:
+ Pose: CONFUSED. Clearly puzzled, thoughtful expression: one eyebrow raised and other furrowed, mouth a small uncertain curved line with NO grin and NO teeth smile. Right hand scratching the side/top of his beanie with elbow raised, left hand relaxed near backpack strap. Slight head tilt and modest shoulder shrug. No thumbs-up anywhere. This is a safe confused thinking pose after a failed climbing attempt, not distress.

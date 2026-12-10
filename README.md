@@ -8,6 +8,12 @@ Work Concepts is a portfolio for professional product concepts, training and dev
 
 [Would You Rather?](projects/would-you-rather/) is a presenter-led training and team-building game. It includes seven official decks and a local deck editor with JSON import and export.
 
+[Don’t Be Late to Work](projects/late-to-work/) is a facilitator-led commute race and training review game with editable trivia and event cards.
+
+[Jellykid Mountain](projects/jellykid-mountain/) is the original Jellykid’s Summit Quest adventure with the four-checkpoint Resolving Objections lesson and expedition editor.
+
+Both are static copies of the [Jellykid Games production source](https://github.com/JellykidNOPE/grid-game/tree/d5a7ad332e4910132d1fd90bac1b3ca517379eb2). Their source directories are `late-to-work/` and `summit-quest/`. The Work Concepts copies use separate browser storage. Import exported Summit Quest lessons to bring them into the new copy.
+
 ## Repository structure
 
 - `index.html` is the portfolio homepage.

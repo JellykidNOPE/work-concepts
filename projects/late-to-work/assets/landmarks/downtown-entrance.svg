@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img">
+  <defs>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="7" stdDeviation="4" flood-color="#17202a" flood-opacity=".24"/>
+    </filter>
+    <linearGradient id="shine" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".7"/>
+      <stop offset=".55" stop-color="#fff" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#17202a" stop-opacity=".08"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#shadow)" stroke="#26323d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="19" y="45" width="38" height="82" rx="8" fill="#317fbd"/>
+    <path d="M31 58 V113 M49 58 V113" stroke="#fff7df" stroke-width="4" opacity=".65"/>
+    <path d="M28 67 H48 M28 87 H48 M28 107 H48" stroke="#fff7df" stroke-width="4" opacity=".55"/><rect x="64" y="28" width="45" height="99" rx="8" fill="#8fcce8"/>
+    <path d="M76 41 V113 M94 41 V113" stroke="#fff7df" stroke-width="4" opacity=".65"/>
+    <path d="M73 50 H100 M73 70 H100 M73 90 H100" stroke="#fff7df" stroke-width="4" opacity=".55"/><path d="M14 128 H116" stroke="#17202a" stroke-width="10"/><circle cx="96" cy="25" r="10" fill="#ffd76a"/>
+  </g>
+</svg>
