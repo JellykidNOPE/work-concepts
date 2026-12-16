@@ -1,0 +1,2005 @@
+[
+  {
+    "id": "a",
+    "name": "America First Credit Union",
+    "aliases": [
+      "AFCU"
+    ],
+    "type": "Credit union",
+    "website": "https://www.americafirst.com/",
+    "availability": [
+      "UT"
+    ],
+    "branches": [
+      {
+        "county": "Weber",
+        "city": "Ogden",
+        "zip": "84403",
+        "address": "4768 Harrison Blvd",
+        "source": "https://www.americafirst.com/about/branches/utah/ogden/ogden-harrison-branch.html"
+      }
+    ],
+    "membership": "Living, working, studying, volunteering or worshipping in qualifying areas may qualify.",
+    "membershipSource": "https://www.americafirst.com/accounts/membership/become-member.html",
+    "verified": "2026-12-16",
+    "products": [
+      {
+        "ids": ["line"],
+        "mode": "new",
+        "source": "https://www.americafirst.com/loans/personal-loans/line-of-credit.html",
+        "verified": "2026-12-16",
+        "effective": "2026-07-06",
+        "conditions": "Traditional checking line. Variable minimum APR dated July 6, 2026. Confirm current pricing.",
+        "discount": null,
+        "fees": "Late fees and other charges may apply.",
+        "terms": [
+          {"months": null, "apr": 16.49, "interest": null, "min": null, "max": 15000}
+        ]
+      },
+      {
+        "ids": [
+          "new",
+          "used"
+        ],
+        "mode": "both",
+        "source": "https://www.americafirst.com/loans/vehicle-loans/auto-loans.html",
+        "verified": "2026-12-16",
+        "effective": "2026-11-24",
+        "conditions": "Utah fixed rates. Credit and underwriting apply.",
+        "discount": null,
+        "fees": null,
+        "terms": [
+          {
+            "months": 60,
+            "apr": 5.24,
+            "interest": null,
+            "min": null,
+            "max": null
+          },
+          {
+            "months": 72,
+            "apr": 5.49,
+            "interest": null,
+            "min": null,
+            "max": null
+          },
+          {
+            "months": 84,
+            "apr": 6.24,
+            "interest": null,
+            "min": null,
+            "max": null
+          },
+          {
+            "months": 96,
+            "apr": 7.99,
+            "interest": null,
+            "min": 30000,
+            "max": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "o",
+    "name": "Bank of Utah",
+    "aliases": [],
+    "type": "Bank",
+    "website": "https://www.bankofutah.com/",
+    "availability": [
+      "UT"
+    ],
+    "branches": [
+      {
+        "county": "Davis",
+        "city": "Bountiful",
+        "zip": "84010",
+        "address": "100 S 500 W"
+      },
+      {
+        "county": "Box Elder",
+        "city": "Brigham City",
+        "zip": "84302",
+        "address": "80 E 800 S"
+      },
+      {
+        "county": "Wasatch",
+        "city": "Heber City",
+        "zip": "84032",
+        "address": "620 W 100 S"
+      },
+      {
+        "county": "Davis",
+        "city": "Layton",
+        "zip": "84041",
+        "address": "717 W Antelope Dr"
+      },
+      {
+        "county": "Utah",
+        "city": "Lindon",
+        "zip": "84042",
+        "address": "144 S State St"
+      },
+      {
+        "county": "Cache",
+        "city": "Logan",
+        "zip": "84341",
+        "address": "5 E 1400 N"
+      },
+      {
+        "county": "Weber",
+        "city": "Ogden",
+        "zip": "84401",
+        "address": "2605 Washington Blvd"
+      },
+      {
+        "county": "Weber",
+        "city": "Ogden",
+        "zip": "84404",
+        "address": "115 N Washington Blvd"
+      },
+      {
+        "county": "Weber",
+        "city": "Ogden",
+        "zip": "84403",
+        "address": "4605 Harrison Blvd Ste 100"
+      },
+      {
+        "county": "Utah",
+        "city": "Orem",
+        "zip": "84059",
+        "address": "980 West 830 North"
+      },
+      {
+        "county": "Cache",
+        "city": "Providence",
+        "zip": "84332",
+        "address": "121 N Gateway Dr"
+      },
+      {
+        "county": "Utah",
+        "city": "Provo",
+        "zip": "84604",
+        "address": "3670 N University Ave"
+      },
+      {
+        "county": "Weber",
+        "city": "Roy",
+        "zip": "84067",
+        "address": "5729 S 1900 W"
+      },
+      {
+        "county": "Washington",
+        "city": "Saint George",
+        "zip": "84770",
+        "address": "335 E Saint George Blvd"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Salt Lake City",
+        "zip": "84119",
+        "address": "2309 S Redwood Rd"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Salt Lake City",
+        "zip": "84111",
+        "address": "50 S 200 E"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Sandy",
+        "zip": "84070",
+        "address": "9320 S State St"
+      },
+      {
+        "county": "Box Elder",
+        "city": "Tremonton",
+        "zip": "84337",
+        "address": "25 N Tremont St"
+      }
+    ],
+    "membership": "No credit union membership required.",
+    "membershipSource": null,
+    "verified": "2026-12-16",
+    "products": [
+      {
+        "ids": [
+          "new",
+          "used",
+          "refi"
+        ],
+        "mode": "both",
+        "source": "https://www.bankofutah.com/personal/consumer-loans/auto-loans",
+        "verified": "2026-12-16",
+        "effective": "2026-11-09",
+        "conditions": "Maximum terms shown. Vehicle year and amount affect eligibility.",
+        "discount": null,
+        "fees": null,
+        "terms": [
+          {
+            "months": 36,
+            "apr": 5.24,
+            "interest": null,
+            "min": 2000,
+            "max": null
+          },
+          {
+            "months": 60,
+            "apr": 5.49,
+            "interest": null,
+            "min": 2000,
+            "max": null
+          },
+          {
+            "months": 72,
+            "apr": 5.74,
+            "interest": null,
+            "min": 2000,
+            "max": null
+          },
+          {
+            "months": 84,
+            "apr": 6.74,
+            "interest": null,
+            "min": 25000,
+            "max": null
+          }
+        ]
+      },
+      {
+        "ids": [
+          "heloc"
+        ],
+        "mode": "both",
+        "source": "https://www.bankofutah.com/personal/consumer-loans/home-equity-line-of-credit-heloc",
+        "verified": "2026-12-16",
+        "effective": null,
+        "conditions": null,
+        "discount": null,
+        "fees": null,
+        "terms": []
+      },
+      {
+        "ids": [
+          "mortRefi"
+        ],
+        "mode": "both",
+        "source": "https://www.bankofutah.com/home-loans/loan-options/refinance",
+        "verified": "2026-12-16",
+        "effective": null,
+        "conditions": null,
+        "discount": null,
+        "fees": null,
+        "terms": [],
+        "unpublished": true
+      }
+    ],
+    "branchSource": "https://api.fdic.gov/banks/locations?filters=STALP%3AUT%20AND%20%28CERT%3A2270%20OR%20NAME%3A%22Bank%20of%20Utah%22%29&fields=NAME,OFFNAME,ADDRESS,CITY,ZIP,COUNTY&limit=200&format=json"
+  },
+  {
+    "id": "I",
+    "name": "Canyon View Credit Union",
+    "aliases": [
+      "University Credit Union",
+      "University Federal Credit Union",
+      "UFirst"
+    ],
+    "type": "Credit union",
+    "website": "https://www.canyonviewcu.com/",
+    "availability": [
+      "UT"
+    ],
+    "branches": [
+      {
+        "county": "Salt Lake",
+        "city": "Holladay",
+        "zip": "84117",
+        "address": "4675 S Highland Drive",
+        "source": "https://www.canyonviewcu.com/contact/branch-holladay"
+      }
+    ],
+    "membership": null,
+    "membershipSource": null,
+    "verified": "2026-12-16",
+    "products": [
+      {
+        "ids": [
+          "new",
+          "used",
+          "refi"
+        ],
+        "mode": "both",
+        "source": "https://www.canyonviewcu.com/loans-credit/auto-loans",
+        "verified": "2026-12-16",
+        "effective": null,
+        "conditions": "Check term and vehicle eligibility directly.",
+        "discount": null,
+        "fees": null,
+        "terms": []
+      }
+    ]
+  },
+  {
+    "id": "c",
+    "name": "Cyprus Credit Union",
+    "aliases": [],
+    "type": "Credit union",
+    "website": "https://www.cypruscu.com/",
+    "availability": [
+      "UT"
+    ],
+    "branches": [
+      {
+        "county": "Davis",
+        "city": "Centerville",
+        "zip": "84014",
+        "address": "221 West Parrish Lane"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Draper",
+        "zip": "84020",
+        "address": "183 East 13800 South"
+      },
+      {
+        "county": "Washington",
+        "city": "Hurricane",
+        "zip": "84737",
+        "address": "250 West State Street"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Magna",
+        "zip": "84044",
+        "address": "3505 South 8400 West"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Midvale",
+        "zip": "84047",
+        "address": "7160 South Union Park Ave"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Millcreek",
+        "zip": "84107",
+        "address": "784 East 4500 South"
+      },
+      {
+        "county": "Davis",
+        "city": "North Salt Lake",
+        "zip": "84054",
+        "address": "450 East 1100 North"
+      },
+      {
+        "county": "Utah",
+        "city": "Payson",
+        "zip": "84651",
+        "address": "201 East 100 North"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Riverton",
+        "zip": "84065",
+        "address": "5027 West 13400 South"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Riverton",
+        "zip": "84065",
+        "address": "13717 South Redwood Road"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Salt Lake City",
+        "zip": "84102",
+        "address": "480 East 400 South"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Salt Lake City",
+        "zip": "84108",
+        "address": "1375 South Foothill Drive"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Sandy",
+        "zip": "84070",
+        "address": "8955 South 700 East"
+      },
+      {
+        "county": "Utah",
+        "city": "Saratoga Springs",
+        "zip": "84045",
+        "address": "74 West Crossroads Blvd"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "South Jordan",
+        "zip": "84095",
+        "address": "11328 South Jordan Gateway Road"
+      },
+      {
+        "county": "Utah",
+        "city": "Spanish Fork",
+        "zip": "84660",
+        "address": "463 East 1000 North"
+      },
+      {
+        "county": "Utah",
+        "city": "Springville",
+        "zip": "84663",
+        "address": "560 North Main Street"
+      },
+      {
+        "county": "Washington",
+        "city": "St. George",
+        "zip": "84790",
+        "address": "1461 South River Rd"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Taylorsville",
+        "zip": "84123",
+        "address": "5750 South Redwood Road"
+      },
+      {
+        "county": "Tooele",
+        "city": "Tooele",
+        "zip": "84074",
+        "address": "99 West 1280 North"
+      },
+      {
+        "county": "Washington",
+        "city": "Washington",
+        "zip": "84780",
+        "address": "798 West Buena Vista Blvd"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "West Jordan",
+        "zip": "84084",
+        "address": "3876 West Center View Way",
+        "source": "https://www.cypruscu.com/locations"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "West Jordan",
+        "zip": "84088",
+        "address": "1381 West 9000 South"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "West Valley",
+        "zip": "84118",
+        "address": "3578 West 4700 South"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "West Valley",
+        "zip": "84120",
+        "address": "2769 South 5600 West"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "West Valley",
+        "zip": "84119",
+        "address": "3432 West 3500 South"
+      }
+    ],
+    "membership": null,
+    "membershipSource": "https://www.cypruscu.com/about/membership",
+    "verified": "2026-12-16",
+    "products": [
+      {
+        "ids": [
+          "new",
+          "used"
+        ],
+        "mode": "both",
+        "source": "https://www.cypruscu.com/loans/vehicle-loans/auto-loans",
+        "verified": "2026-12-16",
+        "effective": null,
+        "conditions": "Confirm current pricing, Dream Rewards and rate-match rules.",
+        "discount": null,
+        "fees": null,
+        "terms": []
+      }
+    ],
+    "branchSource": "https://www.cypruscu.com/locations"
+  },
+  {
+    "id": "f",
+    "name": "Deseret First Credit Union",
+    "aliases": [
+      "DFCU"
+    ],
+    "type": "Credit union",
+    "website": "https://www.dfcu.com/",
+    "availability": [
+      "UT"
+    ],
+    "branches": [
+      {
+        "county": "Salt Lake",
+        "city": "Salt Lake City",
+        "zip": "84111",
+        "address": "50 E South Temple, Suite 232",
+        "source": "https://www.dfcu.com/locations/city-creek-center"
+      }
+    ],
+    "membership": "Eligibility includes members of The Church of Jesus Christ of Latter-day Saints and immediate family of members.",
+    "membershipSource": "https://www.dfcu.com/savings/savings-account",
+    "verified": "2026-12-16",
+    "products": [
+      {
+        "ids": [
+          "new",
+          "used",
+          "refi"
+        ],
+        "mode": "both",
+        "source": "https://www.dfcu.com/loans/vehicle-loans",
+        "verified": "2026-12-16",
+        "effective": "2026-12-10",
+        "conditions": "Fixed. Credit and collateral review required.",
+        "discount": null,
+        "fees": null,
+        "terms": [
+          {
+            "months": 24,
+            "apr": 5.24,
+            "interest": null,
+            "min": null,
+            "max": null
+          },
+          {
+            "months": 36,
+            "apr": 5.24,
+            "interest": null,
+            "min": null,
+            "max": null
+          },
+          {
+            "months": 48,
+            "apr": 5.24,
+            "interest": null,
+            "min": null,
+            "max": null
+          },
+          {
+            "months": 60,
+            "apr": 5.24,
+            "interest": null,
+            "min": null,
+            "max": null
+          },
+          {
+            "months": 72,
+            "apr": 5.49,
+            "interest": null,
+            "min": null,
+            "max": null
+          },
+          {
+            "months": 84,
+            "apr": 6.24,
+            "interest": null,
+            "min": null,
+            "max": null
+          }
+        ]
+      },
+      {
+        "ids": [
+          "rv",
+          "boat"
+        ],
+        "mode": "new",
+        "source": "https://www.dfcu.com/loans/vehicle-loans",
+        "verified": "2026-12-16",
+        "effective": "2026-12-10",
+        "conditions": "Boats, motorhomes and camper trailers. Maximum term shown.",
+        "discount": null,
+        "fees": null,
+        "terms": [
+          {
+            "months": 180,
+            "apr": 7.74,
+            "interest": null,
+            "min": null,
+            "max": null
+          }
+        ]
+      },
+      {
+        "ids": [
+          "motorcycle",
+          "atv"
+        ],
+        "mode": "new",
+        "source": "https://www.dfcu.com/loans/vehicle-loans",
+        "verified": "2026-12-16",
+        "effective": "2026-12-10",
+        "conditions": "Motorcycles and ATVs up to five years.",
+        "discount": null,
+        "fees": null,
+        "terms": [
+          {
+            "months": 60,
+            "apr": 7.74,
+            "interest": null,
+            "min": null,
+            "max": null
+          }
+        ]
+      },
+      {
+        "ids": [
+          "personal"
+        ],
+        "mode": "both",
+        "source": "https://www.dfcu.com/rates",
+        "verified": "2026-12-16",
+        "effective": null,
+        "conditions": "Standard fixed personal loan.",
+        "discount": null,
+        "fees": null,
+        "terms": [
+          {
+            "months": 24,
+            "apr": 12.14,
+            "interest": 12.14,
+            "min": null,
+            "max": null
+          },
+          {
+            "months": 36,
+            "apr": 12.24,
+            "interest": 12.24,
+            "min": null,
+            "max": null
+          },
+          {
+            "months": 48,
+            "apr": 12.49,
+            "interest": 12.49,
+            "min": null,
+            "max": null
+          },
+          {
+            "months": 60,
+            "apr": 12.99,
+            "interest": 12.99,
+            "min": null,
+            "max": null
+          }
+        ]
+      },
+      {
+        "ids": [
+          "line"
+        ],
+        "mode": "both",
+        "source": "https://www.dfcu.com/rates",
+        "verified": "2026-12-16",
+        "effective": null,
+        "conditions": "Checking overdraft protection only. Not a general-purpose credit line.",
+        "discount": null,
+        "fees": null,
+        "terms": [
+          {
+            "months": null,
+            "apr": 10.9,
+            "interest": null,
+            "min": null,
+            "max": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "g",
+    "name": "Goldenwest Credit Union",
+    "aliases": [],
+    "type": "Credit union",
+    "website": "https://www.gwcu.org/",
+    "availability": [
+      "UT"
+    ],
+    "branches": [
+      {
+        "county": "Weber",
+        "city": "Ogden",
+        "zip": "84401",
+        "address": "147 26th St",
+        "source": "https://www.gwcu.org/Locations/branches/26th-street-branch-ogden-utah"
+      }
+    ],
+    "membership": null,
+    "membershipSource": null,
+    "verified": "2026-12-16",
+    "products": [
+      {
+        "ids": [
+          "new",
+          "used",
+          "refi"
+        ],
+        "mode": "both",
+        "source": "https://www.gwcu.org/borrow/vehicle-loans/autorv-loan-rates",
+        "verified": "2026-12-16",
+        "effective": "2026-09-28",
+        "conditions": "Purchases or external refinances. Other promotions excluded.",
+        "discount": "Includes 0.25 percentage points for Reward Yourself Checking. Monthly direct deposit, eStatements and nine card purchases required to avoid a $5 checking charge.",
+        "fees": null,
+        "terms": [
+          {
+            "months": 36,
+            "apr": 4.99,
+            "interest": null,
+            "min": null,
+            "max": null
+          },
+          {
+            "months": 60,
+            "apr": 5.24,
+            "interest": null,
+            "min": null,
+            "max": null
+          },
+          {
+            "months": 72,
+            "apr": 5.49,
+            "interest": null,
+            "min": null,
+            "max": null
+          },
+          {
+            "months": 84,
+            "apr": 6.24,
+            "interest": null,
+            "min": null,
+            "max": null
+          }
+        ]
+      },
+      {
+        "ids": [
+          "rv"
+        ],
+        "mode": "new",
+        "source": "https://www.gwcu.org/borrow/vehicle-loans/autorv-loan-rates",
+        "verified": "2026-12-16",
+        "effective": "2026-10-15",
+        "conditions": "Term depends on amount. Confirm RV eligibility.",
+        "discount": "Includes 0.25 percentage points for Reward Yourself Checking. Monthly direct deposit, eStatements and nine card purchases required to avoid a $5 checking charge.",
+        "fees": null,
+        "terms": [
+          {
+            "months": 72,
+            "apr": 7.74,
+            "interest": null,
+            "min": null,
+            "max": null
+          },
+          {
+            "months": 84,
+            "apr": 7.74,
+            "interest": null,
+            "min": null,
+            "max": null
+          },
+          {
+            "months": 120,
+            "apr": 7.74,
+            "interest": null,
+            "min": null,
+            "max": null
+          },
+          {
+            "months": 144,
+            "apr": 7.99,
+            "interest": null,
+            "min": null,
+            "max": null
+          }
+        ]
+      },
+      {
+        "ids": [
+          "rvRefi"
+        ],
+        "mode": "better",
+        "source": "https://www.gwcu.org/borrow/vehicle-loans/rv-loans",
+        "verified": "2026-12-16",
+        "effective": null,
+        "conditions": "Confirm refinance pricing and term.",
+        "discount": null,
+        "fees": null,
+        "terms": []
+      }
+    ]
+  },
+  {
+    "id": "m",
+    "name": "Mountain America Credit Union",
+    "aliases": [
+      "MACU"
+    ],
+    "type": "Credit union",
+    "website": "https://www.macu.com/",
+    "availability": [
+      "UT"
+    ],
+    "branches": [
+      {
+        "county": "Tooele",
+        "city": "Stansbury Park",
+        "zip": "84074",
+        "address": "6811 N State Hwy 36",
+        "source": "https://www.macu.com/branch-locations/utah/tooele-county/stansbury-park-branch"
+      }
+    ],
+    "membership": "Eligible communities, participating employers or a member relative may qualify.",
+    "membershipSource": "https://www.macu.com/about/membership",
+    "verified": "2026-12-16",
+    "products": [
+      {
+        "ids": [
+          "new",
+          "used"
+        ],
+        "mode": "both",
+        "source": "https://www.macu.com/loans/vehicle-loans/auto",
+        "verified": "2026-12-16",
+        "effective": null,
+        "conditions": "Fixed. Based on creditworthiness.",
+        "discount": "Includes 0.25 percentage points for MyStyle Checking.",
+        "fees": null,
+        "terms": [
+          {
+            "months": 60,
+            "apr": 5.49,
+            "interest": null,
+            "min": null,
+            "max": null
+          }
+        ]
+      },
+      {
+        "ids": [
+          "equity"
+        ],
+        "mode": "both",
+        "source": "https://www.macu.com/loans/home-equity/home-equity-loan",
+        "verified": "2026-12-16",
+        "effective": null,
+        "conditions": null,
+        "discount": null,
+        "fees": null,
+        "terms": []
+      },
+      {
+        "ids": [
+          "personal"
+        ],
+        "mode": "both",
+        "source": "https://www.macu.com/loans/personal-loans/personal",
+        "verified": "2026-12-16",
+        "effective": null,
+        "conditions": null,
+        "discount": null,
+        "fees": null,
+        "terms": []
+      },
+      {
+        "ids": [
+          "combine"
+        ],
+        "mode": "both",
+        "source": "https://www.macu.com/loans/personal-loans/debt-consolidation",
+        "verified": "2026-12-16",
+        "effective": null,
+        "conditions": null,
+        "discount": null,
+        "fees": null,
+        "terms": []
+      },
+      {
+        "ids": [
+          "transfer"
+        ],
+        "mode": "better",
+        "source": "https://www.macu.com/loans/visa-credit-cards/balance-transfer",
+        "verified": "2026-12-16",
+        "effective": null,
+        "conditions": "Card transfer. Check transfer fees and the applicable card APR.",
+        "discount": null,
+        "fees": null,
+        "terms": []
+      }
+    ]
+  },
+  {
+    "id": "u",
+    "name": "Utah Community Credit Union",
+    "aliases": [
+      "UCCU"
+    ],
+    "type": "Credit union",
+    "website": "https://www.uccu.com/",
+    "availability": [
+      "UT"
+    ],
+    "branches": [
+      {
+        "county": "Utah",
+        "city": "Lehi",
+        "zip": "84043",
+        "address": "3333 Digital Dr"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Magna",
+        "zip": "84044",
+        "address": "9024 W Magna Main St"
+      },
+      {
+        "county": "Juab",
+        "city": "Nephi",
+        "zip": "84648",
+        "address": "119 N Main St"
+      },
+      {
+        "county": "Utah",
+        "city": "Orem",
+        "zip": "84057",
+        "address": "305 W 800 N"
+      },
+      {
+        "county": "Utah",
+        "city": "Orem",
+        "zip": "84097",
+        "address": "311 E 800 S"
+      },
+      {
+        "county": "Utah",
+        "city": "Orem",
+        "zip": "84058",
+        "address": "800 W University Parkway, SC 101 E"
+      },
+      {
+        "county": "Utah",
+        "city": "Payson",
+        "zip": "84651",
+        "address": "1012 W 800 S"
+      },
+      {
+        "county": "Utah",
+        "city": "Pleasant Grove",
+        "zip": "84062",
+        "address": "105 E State St"
+      },
+      {
+        "county": "Utah",
+        "city": "Provo",
+        "zip": "84601",
+        "address": "1222 S University Ave",
+        "source": "https://www.uccu.com/locations/"
+      },
+      {
+        "county": "Utah",
+        "city": "Provo",
+        "zip": "84604",
+        "address": "1535 N Freedom Blvd"
+      },
+      {
+        "county": "Utah",
+        "city": "Provo",
+        "zip": "84604",
+        "address": "360 W 4800 N Suite E160"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Riverton",
+        "zip": "84065",
+        "address": "3793 W 13400 S"
+      },
+      {
+        "county": "Utah",
+        "city": "Salem",
+        "zip": "84653",
+        "address": "272 N 200 E"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Salt Lake City",
+        "zip": "84115",
+        "address": "39 W 2100 S Expy"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Sandy",
+        "zip": "84070",
+        "address": "10692 State St"
+      },
+      {
+        "county": "Utah",
+        "city": "Santaquin",
+        "zip": "84655",
+        "address": "129 E Main St"
+      },
+      {
+        "county": "Utah",
+        "city": "Saratoga Springs",
+        "zip": "84045",
+        "address": "1364 Commerce Dr"
+      }
+    ],
+    "membership": null,
+    "membershipSource": null,
+    "verified": "2026-12-16",
+    "products": [
+      {
+        "ids": [
+          "new",
+          "used"
+        ],
+        "mode": "both",
+        "source": "https://www.uccu.com/loans/loan-rates/",
+        "verified": "2026-12-16",
+        "effective": null,
+        "conditions": "Check model year and pricing tier.",
+        "discount": null,
+        "fees": null,
+        "terms": []
+      },
+      {
+        "ids": [
+          "card",
+          "personal"
+        ],
+        "mode": "both",
+        "source": "https://www.uccu.com/loans/loan-rates/",
+        "verified": "2026-12-16",
+        "effective": null,
+        "conditions": null,
+        "discount": null,
+        "fees": null,
+        "terms": []
+      },
+      {
+        "ids": [
+          "heloc"
+        ],
+        "mode": "both",
+        "source": "https://www.uccu.com/loans/loan-rates/",
+        "verified": "2026-12-16",
+        "effective": null,
+        "conditions": "Variable after a six-month introductory period.",
+        "discount": null,
+        "fees": null,
+        "terms": []
+      }
+    ],
+    "branchSource": "https://www.uccu.com/locations/"
+  },
+  {
+    "id": "E",
+    "name": "Utah First Credit Union",
+    "aliases": [],
+    "type": "Credit union",
+    "website": "https://utahfirst.com/",
+    "availability": [
+      "UT"
+    ],
+    "branches": [
+      {
+        "county": "Utah",
+        "city": "American Fork",
+        "zip": "84003",
+        "address": "616 West Main Street"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Cottonwood Heights",
+        "zip": "84047",
+        "address": "1166 E. Fort Union Blvd"
+      },
+      {
+        "county": "Davis",
+        "city": "Farmington",
+        "zip": "84025",
+        "address": "1155 West Park Lane"
+      },
+      {
+        "county": "Utah",
+        "city": "Provo",
+        "zip": "84601",
+        "address": "310 North 100 West"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Salt Lake City",
+        "zip": "84111",
+        "address": "222 East South Temple",
+        "source": "https://utahfirst.com/locations/"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Sandy",
+        "zip": "84094",
+        "address": "9213 South Quarry Bend Drive"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "South Jordan",
+        "zip": "84095",
+        "address": "3642 West 11400 South"
+      },
+      {
+        "county": "Washington",
+        "city": "St. George",
+        "zip": "84790",
+        "address": "2111 East Riverside Drive"
+      },
+      {
+        "county": "Washington",
+        "city": "Washington",
+        "zip": "84780",
+        "address": "1603 E Grapevine Crossing Rd"
+      },
+      {
+        "county": "Davis",
+        "city": "Woods Cross",
+        "zip": "84010",
+        "address": "1520 South 500 West"
+      }
+    ],
+    "membership": null,
+    "membershipSource": null,
+    "verified": "2026-12-16",
+    "products": [
+      {
+        "ids": [
+          "new",
+          "used"
+        ],
+        "mode": "both",
+        "source": "https://utahfirst.com/rates/",
+        "verified": "2026-12-16",
+        "effective": null,
+        "conditions": "Fixed. Credit, collateral and term affect pricing.",
+        "discount": null,
+        "fees": null,
+        "terms": [
+          {
+            "months": 60,
+            "apr": 5.49,
+            "interest": null,
+            "min": null,
+            "max": null
+          },
+          {
+            "months": 72,
+            "apr": 5.75,
+            "interest": null,
+            "min": null,
+            "max": null
+          },
+          {
+            "months": 84,
+            "apr": 6.5,
+            "interest": null,
+            "min": null,
+            "max": null
+          },
+          {
+            "months": 96,
+            "apr": 8.25,
+            "interest": null,
+            "min": null,
+            "max": null
+          }
+        ]
+      },
+      {
+        "ids": [
+          "rv",
+          "boat",
+          "atv"
+        ],
+        "mode": "new",
+        "source": "https://utahfirst.com/rates/",
+        "verified": "2026-12-16",
+        "effective": null,
+        "conditions": "Fixed. RV, boat and ATV only.",
+        "discount": null,
+        "fees": null,
+        "terms": [
+          {
+            "months": 60,
+            "apr": 8.25,
+            "interest": null,
+            "min": null,
+            "max": null
+          },
+          {
+            "months": 72,
+            "apr": 8.5,
+            "interest": null,
+            "min": null,
+            "max": null
+          },
+          {
+            "months": 84,
+            "apr": 8.5,
+            "interest": null,
+            "min": null,
+            "max": null
+          },
+          {
+            "months": 120,
+            "apr": 9,
+            "interest": null,
+            "min": null,
+            "max": null
+          }
+        ]
+      },
+      {
+        "ids": [
+          "personal"
+        ],
+        "mode": "both",
+        "source": "https://utahfirst.com/rates/",
+        "verified": "2026-12-16",
+        "effective": null,
+        "conditions": "Fixed signature loan.",
+        "discount": null,
+        "fees": null,
+        "terms": [
+          {
+            "months": 24,
+            "apr": 13.25,
+            "interest": null,
+            "min": null,
+            "max": null
+          },
+          {
+            "months": 36,
+            "apr": 13.75,
+            "interest": null,
+            "min": null,
+            "max": null
+          },
+          {
+            "months": 48,
+            "apr": 14.75,
+            "interest": null,
+            "min": null,
+            "max": null
+          },
+          {
+            "months": 60,
+            "apr": 15.99,
+            "interest": null,
+            "min": null,
+            "max": null
+          }
+        ]
+      },
+      {
+        "ids": [
+          "card"
+        ],
+        "mode": "both",
+        "source": "https://utahfirst.com/rates/",
+        "verified": "2026-12-16",
+        "effective": null,
+        "conditions": "Fixed Platinum Rewards.",
+        "discount": null,
+        "fees": null,
+        "terms": [
+          {
+            "months": null,
+            "apr": 11.9,
+            "interest": null,
+            "min": null,
+            "max": null
+          }
+        ]
+      },
+      {
+        "ids": [
+          "purchase"
+        ],
+        "mode": "both",
+        "source": "https://utahfirst.com/rates/",
+        "verified": "2026-12-16",
+        "effective": "2026-12-16",
+        "conditions": "Conventional fixed mortgage. Confirm purpose and down payment.",
+        "discount": null,
+        "fees": null,
+        "terms": [
+          {
+            "months": 120,
+            "apr": 6.618,
+            "interest": 6.375,
+            "min": null,
+            "max": null
+          },
+          {
+            "months": 180,
+            "apr": 6.659,
+            "interest": 6.5,
+            "min": null,
+            "max": null
+          },
+          {
+            "months": 360,
+            "apr": 7.081,
+            "interest": 6.99,
+            "min": null,
+            "max": null
+          }
+        ]
+      },
+      {
+        "ids": [
+          "heloc"
+        ],
+        "mode": "both",
+        "source": "https://utahfirst.com/rates/",
+        "verified": "2026-12-16",
+        "effective": null,
+        "conditions": "Variable, 80% home equity tier.",
+        "discount": null,
+        "fees": null,
+        "terms": [
+          {
+            "months": 360,
+            "apr": 7.5,
+            "interest": null,
+            "min": null,
+            "max": null
+          }
+        ]
+      },
+      {
+        "ids": [
+          "equity"
+        ],
+        "mode": "both",
+        "source": "https://utahfirst.com/rates/",
+        "verified": "2026-12-16",
+        "effective": null,
+        "conditions": "Fixed, 80% home equity tier.",
+        "discount": null,
+        "fees": null,
+        "terms": [
+          {
+            "months": 60,
+            "apr": 6.99,
+            "interest": null,
+            "min": null,
+            "max": null
+          },
+          {
+            "months": 120,
+            "apr": 7.5,
+            "interest": null,
+            "min": null,
+            "max": null
+          }
+        ]
+      }
+    ],
+    "branchSource": "https://utahfirst.com/locations/"
+  },
+  {
+    "id": "z",
+    "name": "Zions Bank",
+    "aliases": [],
+    "type": "Bank",
+    "website": "https://www.zionsbank.com/",
+    "availability": [
+      "UT"
+    ],
+    "branches": [
+      {
+        "county": "Utah",
+        "city": "American Fork",
+        "zip": "84003",
+        "address": "606 E State Rd"
+      },
+      {
+        "county": "San Juan",
+        "city": "Blanding",
+        "zip": "84511",
+        "address": "111 E Center St"
+      },
+      {
+        "county": "Davis",
+        "city": "Bountiful",
+        "zip": "84010",
+        "address": "5 N Main St"
+      },
+      {
+        "county": "Box Elder",
+        "city": "Brigham City",
+        "zip": "84302",
+        "address": "98 N Main St"
+      },
+      {
+        "county": "Emery",
+        "city": "Castle Dale",
+        "zip": "84513",
+        "address": "110 E Main St"
+      },
+      {
+        "county": "Iron",
+        "city": "Cedar City",
+        "zip": "84720",
+        "address": "3 S Main St"
+      },
+      {
+        "county": "Davis",
+        "city": "Centerville",
+        "zip": "84014",
+        "address": "440 W Parrish Ln"
+      },
+      {
+        "county": "Summit",
+        "city": "Coalville",
+        "zip": "84017",
+        "address": "5 S Main St"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Cottonwood Heights",
+        "zip": "84121",
+        "address": "7015 S Highland Dr"
+      },
+      {
+        "county": "Millard",
+        "city": "Delta",
+        "zip": "84624",
+        "address": "20 E Main St"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Draper",
+        "zip": "84020",
+        "address": "12271 S 900 E"
+      },
+      {
+        "county": "Duchesne",
+        "city": "Duchesne",
+        "zip": "84021",
+        "address": "19 W Main St"
+      },
+      {
+        "county": "Weber",
+        "city": "Eden",
+        "zip": "84310",
+        "address": "2487 N Highway 158"
+      },
+      {
+        "county": "Washington",
+        "city": "Enterprise",
+        "zip": "84725",
+        "address": "25 E Main"
+      },
+      {
+        "county": "Sanpete",
+        "city": "Ephraim",
+        "zip": "84627",
+        "address": "10 S Main St"
+      },
+      {
+        "county": "Davis",
+        "city": "Farmington",
+        "zip": "84025",
+        "address": "495 N Station Pkwy"
+      },
+      {
+        "county": "Millard",
+        "city": "Fillmore",
+        "zip": "84631",
+        "address": "10 N Main St"
+      },
+      {
+        "county": "Rich",
+        "city": "Garden City",
+        "zip": "84028",
+        "address": "557 North Bear Lake Boulevard"
+      },
+      {
+        "county": "Wasatch",
+        "city": "Heber City",
+        "zip": "84032",
+        "address": "20 N Main St"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Herriman",
+        "zip": "84096",
+        "address": "5048 W. Herriman Boulevard"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Holladay",
+        "zip": "84117",
+        "address": "4641 S 2300 E"
+      },
+      {
+        "county": "Washington",
+        "city": "Hurricane",
+        "zip": "84737",
+        "address": "279 W State St"
+      },
+      {
+        "county": "Summit",
+        "city": "Kamas",
+        "zip": "84036",
+        "address": "112 S Main St"
+      },
+      {
+        "county": "Kane",
+        "city": "Kanab",
+        "zip": "84741",
+        "address": "41 E Center St"
+      },
+      {
+        "county": "Davis",
+        "city": "Kaysville",
+        "zip": "84037",
+        "address": "33 S Main St"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Kearns",
+        "zip": "84118",
+        "address": "4135 W 5415 S"
+      },
+      {
+        "county": "Davis",
+        "city": "Layton",
+        "zip": "84041",
+        "address": "150 S Fort Ln"
+      },
+      {
+        "county": "Davis",
+        "city": "Layton",
+        "zip": "84041",
+        "address": "1781 W Antelope Dr"
+      },
+      {
+        "county": "Utah",
+        "city": "Lehi",
+        "zip": "84043",
+        "address": "620 E Main St"
+      },
+      {
+        "county": "Utah",
+        "city": "Lehi",
+        "zip": "84043",
+        "address": "1432 E 3500 N"
+      },
+      {
+        "county": "Cache",
+        "city": "Logan",
+        "zip": "84321",
+        "address": "488 N Main St"
+      },
+      {
+        "county": "Cache",
+        "city": "Logan",
+        "zip": "84341",
+        "address": "133 E 1400 N"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Magna",
+        "zip": "84044",
+        "address": "8375 W 3500 S"
+      },
+      {
+        "county": "Sanpete",
+        "city": "Manti",
+        "zip": "84642",
+        "address": "1 S Main St"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Midvale",
+        "zip": "84047",
+        "address": "7620 S Union Park Ave"
+      },
+      {
+        "county": "Grand",
+        "city": "Moab",
+        "zip": "84532",
+        "address": "330 S Main St"
+      },
+      {
+        "county": "San Juan",
+        "city": "Monticello",
+        "zip": "84535",
+        "address": "233 E Center St"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Murray",
+        "zip": "84107",
+        "address": "5595 S State St"
+      },
+      {
+        "county": "Weber",
+        "city": "North Ogden",
+        "zip": "84414",
+        "address": "2284 N Washington Blvd"
+      },
+      {
+        "county": "Davis",
+        "city": "North Salt Lake",
+        "zip": "84054",
+        "address": "870 N Highway 89"
+      },
+      {
+        "county": "Weber",
+        "city": "Ogden",
+        "zip": "84401",
+        "address": "2302 Washington Blvd"
+      },
+      {
+        "county": "Utah",
+        "city": "Orem",
+        "zip": "84097",
+        "address": "1220 S 800 E"
+      },
+      {
+        "county": "Utah",
+        "city": "Orem",
+        "zip": "84057",
+        "address": "462 W 800 N"
+      },
+      {
+        "county": "Utah",
+        "city": "Orem",
+        "zip": "84097",
+        "address": "1178 S State St"
+      },
+      {
+        "county": "Garfield",
+        "city": "Panguitch",
+        "zip": "84759",
+        "address": "90 E Center St"
+      },
+      {
+        "county": "Summit",
+        "city": "Park City",
+        "zip": "84060",
+        "address": "1100 Snow Creek Dr"
+      },
+      {
+        "county": "Summit",
+        "city": "Park City",
+        "zip": "84098",
+        "address": "1483 Newpark Blvd"
+      },
+      {
+        "county": "Utah",
+        "city": "Payson",
+        "zip": "84651",
+        "address": "80 E 100 N"
+      },
+      {
+        "county": "Utah",
+        "city": "Pleasant Grove",
+        "zip": "84062",
+        "address": "225 S Main St"
+      },
+      {
+        "county": "Carbon",
+        "city": "Price",
+        "zip": "84501",
+        "address": "45 S Carbon Ave"
+      },
+      {
+        "county": "Cache",
+        "city": "Providence",
+        "zip": "84332",
+        "address": "284 S Highway 165"
+      },
+      {
+        "county": "Utah",
+        "city": "Provo",
+        "zip": "84604",
+        "address": "1060 N University Ave"
+      },
+      {
+        "county": "Utah",
+        "city": "Provo",
+        "zip": "84601",
+        "address": "180 N University Ave"
+      },
+      {
+        "county": "Rich",
+        "city": "Randolph",
+        "zip": "84064",
+        "address": "125 N Main St"
+      },
+      {
+        "county": "Sevier",
+        "city": "Richfield",
+        "zip": "84701",
+        "address": "55 W 100 N"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Riverton",
+        "zip": "84065",
+        "address": "3628 W 13400 S"
+      },
+      {
+        "county": "Duchesne",
+        "city": "Roosevelt",
+        "zip": "84066",
+        "address": "156 N 200 E"
+      },
+      {
+        "county": "Weber",
+        "city": "Roy",
+        "zip": "84067",
+        "address": "5774 S 1900 W"
+      },
+      {
+        "county": "Washington",
+        "city": "Saint George",
+        "zip": "84790",
+        "address": "144 W Brigham Rd Ste C"
+      },
+      {
+        "county": "Washington",
+        "city": "Saint George",
+        "zip": "84770",
+        "address": "1930 W Sunset Blvd"
+      },
+      {
+        "county": "Washington",
+        "city": "Saint George",
+        "zip": "84790",
+        "address": "717 S River Rd"
+      },
+      {
+        "county": "Sevier",
+        "city": "Salina",
+        "zip": "84654",
+        "address": "155 W Main St"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Salt Lake City",
+        "zip": "84133",
+        "address": "1 S Main St"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Salt Lake City",
+        "zip": "84119",
+        "address": "910 W 2100 S"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Salt Lake City",
+        "zip": "84101",
+        "address": "310 S Main St"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Salt Lake City",
+        "zip": "84102",
+        "address": "701 E 400 S"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Salt Lake City",
+        "zip": "84111",
+        "address": "455 E South Temple"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Salt Lake City",
+        "zip": "84106",
+        "address": "2200 S Highland Dr"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Salt Lake City",
+        "zip": "84106",
+        "address": "3880 S 700 E"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Salt Lake City",
+        "zip": "84108",
+        "address": "1304 S Foothill Dr"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Salt Lake City",
+        "zip": "84116",
+        "address": "787 N Redwood Rd"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Salt Lake City",
+        "zip": "84101",
+        "address": "37 W 100 S"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Salt Lake City",
+        "zip": "84101",
+        "address": "310 S Main St"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Salt Lake City",
+        "zip": "84109",
+        "address": "3310 S 2300 E"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Sandy",
+        "zip": "84070",
+        "address": "125 W 10600 S"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Sandy",
+        "zip": "84093",
+        "address": "2079 E 9400 S"
+      },
+      {
+        "county": "Utah",
+        "city": "Santaquin",
+        "zip": "84655",
+        "address": "120 E Main St"
+      },
+      {
+        "county": "Utah",
+        "city": "Saratoga Springs",
+        "zip": "84045",
+        "address": "1533 N Redwood Rd"
+      },
+      {
+        "county": "Cache",
+        "city": "Smithfield",
+        "zip": "84335",
+        "address": "685 S Main St"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "South Jordan",
+        "zip": "84095",
+        "address": "1622 W South Jordan Pkwy"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "South Jordan",
+        "zip": "84009",
+        "address": "4753 W Daybreak Pkwy"
+      },
+      {
+        "county": "Weber",
+        "city": "South Ogden",
+        "zip": "84403",
+        "address": "5635 Harrison Blvd"
+      },
+      {
+        "county": "Utah",
+        "city": "Spanish Fork",
+        "zip": "84660",
+        "address": "190 N Main St"
+      },
+      {
+        "county": "Washington",
+        "city": "Springdale",
+        "zip": "84767",
+        "address": "921 Zion Park Blvd"
+      },
+      {
+        "county": "Utah",
+        "city": "Springville",
+        "zip": "84663",
+        "address": "759 W 400 S"
+      },
+      {
+        "county": "Washington",
+        "city": "St. George",
+        "zip": "84770",
+        "address": "40 E Saint George Blvd"
+      },
+      {
+        "county": "Davis",
+        "city": "Syracuse",
+        "zip": "84075",
+        "address": "975 W 1700 S"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "Taylorsville",
+        "zip": "84123",
+        "address": "5482 S Redwood Rd"
+      },
+      {
+        "county": "Tooele",
+        "city": "Tooele",
+        "zip": "84074",
+        "address": "998 N Main St"
+      },
+      {
+        "county": "Box Elder",
+        "city": "Tremonton",
+        "zip": "84337",
+        "address": "340 E Main St"
+      },
+      {
+        "county": "Uintah",
+        "city": "Vernal",
+        "zip": "84078",
+        "address": "3 W Main St"
+      },
+      {
+        "county": "Washington",
+        "city": "Washington",
+        "zip": "84780",
+        "address": "865 W Telegraph St"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "West Jordan",
+        "zip": "84088",
+        "address": "3913 W 9000 S"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "West Jordan",
+        "zip": "84088",
+        "address": "1835 W 7800 S"
+      },
+      {
+        "county": "Salt Lake",
+        "city": "West Valley City",
+        "zip": "84119",
+        "address": "2950 W 3500 S"
+      }
+    ],
+    "membership": "No credit union membership required.",
+    "membershipSource": null,
+    "verified": "2026-12-16",
+    "products": [
+      {
+        "ids": [
+          "heloc"
+        ],
+        "mode": "both",
+        "source": "https://www.zionsbank.com/content/dam/zbna/disclosures/localized/zfnb/personal/loans/hecldisclosureut.pdf#page=1",
+        "verified": "2026-12-16",
+        "effective": null,
+        "conditions": "Historical Utah disclosure only. Confirm current availability.",
+        "discount": null,
+        "fees": null,
+        "terms": []
+      }
+    ],
+    "branchSource": "https://api.fdic.gov/banks/locations?filters=STALP%3AUT%20AND%20%28CERT%3A2270%20OR%20NAME%3A%22Bank%20of%20Utah%22%29&fields=NAME,OFFNAME,ADDRESS,CITY,ZIP,COUNTY&limit=200&format=json"
+  }
+]
